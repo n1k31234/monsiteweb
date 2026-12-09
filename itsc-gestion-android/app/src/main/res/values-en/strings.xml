@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="connect_title">Connect to the server</string>
-    <string name="connect_help">Enter the address of the ITSC Gestion server (the computer where the software is installed) and its port. This screen only appears the first time you open the app.</string>
+    <string name="connect_help">Enter the shop\'s server (local network) and/or remote access. The app uses the local network when the phone is connected to it, otherwise remote access. This screen only appears the first time you open the app.</string>
     <string name="hint_host">Server IP address or name (e.g. 192.168.1.10)</string>
     <string name="hint_port">Port</string>
     <string name="check_https">Secure connection (HTTPS)</string>
-    <string name="btn_connect">Test and connect</string>
+    <string name="btn_connect">Test and save</string>
     <string name="testing">Testing the connection…</string>
     <string name="err_host">Enter the server address.</string>
     <string name="err_port">Invalid port (1 to 65535).</string>
@@ -19,4 +19,23 @@
     <string name="leave_title">What would you like to do?</string>
     <string name="no_app">No app can open this file.</string>
     <string name="share_title">Share</string>
+    <string name="section_local">At the shop (local network)</string>
+    <string name="section_local_help">Address of the PC where ITSC Gestion is installed.</string>
+    <string name="section_remote">Remotely (outside the local network)</string>
+    <string name="section_remote_help">Relay address and the MD\'s pairing link (Administration › Remote access › “QR code for the MD\'s phone”).</string>
+    <string name="hint_relay">Relay address (e.g. https://dg.mydomain.com)</string>
+    <string name="hint_pair">Pairing link (…/#ajout=…): paste it or scan the QR code</string>
+    <string name="btn_scan">Scan the pairing QR code</string>
+    <string name="err_need_one">Fill in at least the local server or remote access.</string>
+    <string name="err_relay_url">Invalid relay address (e.g. https://dg.mydomain.com).</string>
+    <string name="err_relay">Relay unreachable. Check the address and the phone\'s Internet connection.</string>
+    <string name="err_pair">Invalid pairing link: it must contain “#ajout=”.</string>
+    <string name="ok_local">Local server: ITSC Gestion version %1$s found.</string>
+    <string name="ok_relay">Remote access: relay reachable.</string>
+    <string name="ok_saved">Settings saved. Opening…</string>
+    <string name="mode_local">Local network: connected to the shop\'s server</string>
+    <string name="mode_remote">Remote access: through the relay</string>
+    <string name="searching">Looking for the server…</string>
+    <string name="change_settings">Change server settings</string>
+    <string name="warn_local">Local server not reachable right now (normal if you are not at the shop). It will be used automatically as soon as the phone is on the shop\'s network.</string>
 </resources>

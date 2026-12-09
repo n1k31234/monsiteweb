@@ -2,11 +2,11 @@
 <resources>
     <string name="app_name">ITSC Gestion</string>
     <string name="connect_title">Connexion au serveur</string>
-    <string name="connect_help">Saisissez l\'adresse du serveur ITSC Gestion (celle de l\'ordinateur où le logiciel est installé) et son port. Cet écran n\'apparaît qu\'à la première ouverture.</string>
+    <string name="connect_help">Renseignez le serveur du magasin (réseau local) et/ou l\'accès à distance. L\'application utilise le réseau local quand le téléphone y est connecté, sinon l\'accès distant. Cet écran n\'apparaît qu\'à la première ouverture.</string>
     <string name="hint_host">Adresse IP ou nom du serveur (ex. 192.168.1.10)</string>
     <string name="hint_port">Port</string>
     <string name="check_https">Connexion sécurisée (HTTPS)</string>
-    <string name="btn_connect">Tester et se connecter</string>
+    <string name="btn_connect">Tester et enregistrer</string>
     <string name="testing">Test de la connexion…</string>
     <string name="err_host">Saisissez l\'adresse du serveur.</string>
     <string name="err_port">Port invalide (de 1 à 65535).</string>
@@ -20,4 +20,23 @@
     <string name="leave_title">Que souhaitez-vous faire ?</string>
     <string name="no_app">Aucune application ne peut ouvrir ce fichier.</string>
     <string name="share_title">Partager</string>
+    <string name="section_local">Au magasin (réseau local)</string>
+    <string name="section_local_help">Adresse du PC où ITSC Gestion est installé.</string>
+    <string name="section_remote">À distance (hors du réseau local)</string>
+    <string name="section_remote_help">Adresse du relais et lien d\'appairage du DG (Administration › Accès distant › « QR code pour le téléphone du DG »).</string>
+    <string name="hint_relay">Adresse du relais (ex. https://dg.mondomaine.com)</string>
+    <string name="hint_pair">Lien d\'appairage (…/#ajout=…) : collez-le ou scannez le QR code</string>
+    <string name="btn_scan">Scanner le QR code d\'appairage</string>
+    <string name="err_need_one">Renseignez au moins le serveur local ou l\'accès à distance.</string>
+    <string name="err_relay_url">Adresse du relais invalide (ex. https://dg.mondomaine.com).</string>
+    <string name="err_relay">Relais injoignable. Vérifiez l\'adresse et la connexion Internet du téléphone.</string>
+    <string name="err_pair">Lien d\'appairage invalide : il doit contenir « #ajout= ».</string>
+    <string name="ok_local">Serveur local : ITSC Gestion version %1$s trouvé.</string>
+    <string name="ok_relay">Accès à distance : relais joignable.</string>
+    <string name="ok_saved">Réglages enregistrés. Ouverture…</string>
+    <string name="mode_local">Réseau local : connecté au serveur du magasin</string>
+    <string name="mode_remote">Accès à distance : via le relais</string>
+    <string name="searching">Recherche du serveur…</string>
+    <string name="change_settings">Modifier les réglages du serveur</string>
+    <string name="warn_local">Serveur local injoignable pour le moment (normal si vous n\'êtes pas au magasin). Il sera utilisé automatiquement dès que le téléphone sera sur le réseau du magasin.</string>
 </resources>

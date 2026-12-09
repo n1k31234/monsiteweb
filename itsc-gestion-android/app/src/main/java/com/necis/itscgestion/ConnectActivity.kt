@@ -5,31 +5,25 @@ import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.view.View
-import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.ProgressBar
 import android.widget.TextView
-import java.net.HttpURLConnection
-import java.net.URL
-import java.security.SecureRandom
-import java.security.cert.X509Certificate
-import javax.net.ssl.HttpsURLConnection
-import javax.net.ssl.SSLContext
-import javax.net.ssl.TrustManager
-import javax.net.ssl.X509TrustManager
+import com.google.zxing.integration.android.IntentIntegrator
 
 /**
- * Premier écran : adresse IP et port du serveur ITSC Gestion.
- * La connexion est testée avant d'être enregistrée ; ensuite l'écran n'est plus montré.
+ * Premier écran : serveur du magasin (réseau local) et/ou accès à distance (relais + lien d'appairage du DG).
+ * Les réglages sont testés avant d'être enregistrés ; ensuite l'écran n'est plus montré.
  */
 class ConnectActivity : Activity() {
 
     private lateinit var champHote: EditText
     private lateinit var champPort: EditText
     private lateinit var caseHttps: CheckBox
+    private lateinit var champRelais: EditText
+    private lateinit var champLien: EditText
     private lateinit var bouton: Button
     private lateinit var progression: ProgressBar
     private lateinit var message: TextView
@@ -37,30 +31,58 @@ class ConnectActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Serveur déjà connu : on ouvre directement le logiciel (page de connexion habituelle).
+        // Réglages déjà connus : on ouvre directement le logiciel (page de connexion habituelle).
         val change = intent.getBooleanExtra(EXTRA_CHANGER, false)
-        if (!change && ServerStore.base(this) != null) {
+        if (!change && ServerStore.configure(this)) {
             ouvrirLogiciel()
             return
         }
 
         setContentView(R.layout.activity_connect)
-        window.statusBarColor = android.graphics.Color.parseColor("#073B5E")
+        window.statusBarColor = Color.parseColor("#073B5E")
         champHote = findViewById(R.id.champ_hote)
         champPort = findViewById(R.id.champ_port)
         caseHttps = findViewById(R.id.case_https)
+        champRelais = findViewById(R.id.champ_relais)
+        champLien = findViewById(R.id.champ_lien)
         bouton = findViewById(R.id.bouton_connecter)
         progression = findViewById(R.id.progression)
         message = findViewById(R.id.message)
 
-        champHote.setText(ServerStore.hote(this).ifEmpty { ServerStore.precedent(this) })
+        champHote.setText(ServerStore.hote(this))
         champPort.setText(ServerStore.port(this).toString())
         caseHttps.isChecked = ServerStore.https(this)
+        champRelais.setText(ServerStore.relais(this))
+        champLien.setText(ServerStore.appairage(this).let { if (it.isEmpty()) "" else ServerStore.relais(this) + "/#" + it })
 
-        bouton.setOnClickListener { tester() }
-        champPort.setOnEditorActionListener { _, action, _ ->
-            if (action == EditorInfo.IME_ACTION_DONE) { tester(); true } else false
+        findViewById<Button>(R.id.bouton_scanner).setOnClickListener {
+            IntentIntegrator(this)
+                .setDesiredBarcodeFormats(IntentIntegrator.QR_CODE)
+                .setBeepEnabled(false)
+                .setOrientationLocked(false)
+                .setPrompt("")
+                .initiateScan()
         }
+        bouton.setOnClickListener { tester() }
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        val r = IntentIntegrator.parseActivityResult(requestCode, resultCode, data)
+        if (r != null) {
+            val contenu = r.contents
+            if (contenu != null) remplirLien(contenu.trim())
+            return
+        }
+        @Suppress("DEPRECATION")
+        super.onActivityResult(requestCode, resultCode, data)
+    }
+
+    /** Un lien d'appairage « https://relais/#ajout=… » renseigne aussi l'adresse du relais. */
+    private fun remplirLien(lien: String) {
+        champLien.setText(lien)
+        val (relais, _) = decouperLien(lien)
+        if (relais.isNotEmpty() && champRelais.text.toString().isBlank()) champRelais.setText(relais)
     }
 
     private fun ouvrirLogiciel() {
@@ -70,7 +92,7 @@ class ConnectActivity : Activity() {
 
     private fun montrer(texte: String, ok: Boolean) {
         message.text = texte
-        message.setTextColor(if (ok) Color.parseColor("#1F6B30") else Color.parseColor("#8E2A1C"))
+        message.setTextColor(Color.parseColor(if (ok) "#1F6B30" else "#8E2A1C"))
         message.visibility = View.VISIBLE
     }
 
@@ -85,69 +107,86 @@ class ConnectActivity : Activity() {
         return Pair(h, port)
     }
 
+    /** « https://relais.exemple.com/#ajout=XYZ » -> ("https://relais.exemple.com", "ajout=XYZ"). */
+    private fun decouperLien(brut: String): Pair<String, String> {
+        val l = brut.trim()
+        val i = l.indexOf("#ajout=")
+        if (i < 0) return Pair("", "")
+        val relais = l.substring(0, i).trimEnd('/')
+        val jeton = l.substring(i + 1).takeWhile { !it.isWhitespace() }
+        return Pair(relais, jeton)
+    }
+
+    private fun adresseRelaisValide(r: String) =
+        (r.startsWith("https://") || r.startsWith("http://")) && r.length > 10 && r.length <= 200 && !r.contains(' ')
+
     private fun tester() {
-        val (hote, portSaisi) = nettoyerHote(champHote.text.toString())
-        if (hote.isEmpty()) { montrer(getString(R.string.err_host), false); return }
-        val port = portSaisi ?: champPort.text.toString().trim().toIntOrNull()
-        if (port == null || port < 1 || port > 65535) { montrer(getString(R.string.err_port), false); return }
-        val https = caseHttps.isChecked
+        // --- Réseau local (facultatif) ---
+        val brutHote = champHote.text.toString()
+        var local: Triple<Boolean, String, Int>? = null
+        if (brutHote.isNotBlank()) {
+            val (hote, portSaisi) = nettoyerHote(brutHote)
+            if (hote.isEmpty()) { montrer(getString(R.string.err_host), false); return }
+            val port = portSaisi ?: champPort.text.toString().trim().toIntOrNull()
+            if (port == null || port < 1 || port > 65535) { montrer(getString(R.string.err_port), false); return }
+            local = Triple(caseHttps.isChecked, hote, port)
+        }
+
+        // --- Accès distant (facultatif) ---
+        var relais = champRelais.text.toString().trim().trimEnd('/')
+        var appairage = ""
+        val lienBrut = champLien.text.toString().trim()
+        if (lienBrut.isNotEmpty()) {
+            val (r, j) = decouperLien(lienBrut)
+            if (j.isEmpty()) { montrer(getString(R.string.err_pair), false); return }
+            appairage = j
+            if (relais.isEmpty()) relais = r
+        }
+        if (relais.isNotEmpty() && !adresseRelaisValide(relais)) { montrer(getString(R.string.err_relay_url), false); return }
+        if (local == null && relais.isEmpty()) { montrer(getString(R.string.err_need_one), false); return }
 
         (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager).hideSoftInputFromWindow(champHote.windowToken, 0)
         bouton.isEnabled = false
         progression.visibility = View.VISIBLE
         montrer(getString(R.string.testing), true)
 
+        val relaisFinal = relais
+        val appairageFinal = appairage
+        val localFinal = local
         Thread {
-            val resultat = sonder(ServerStore.base(https, hote, port))
+            // Le serveur local peut être injoignable simplement parce que le téléphone est hors du magasin :
+            // seul un « serveur qui répond mais n'est pas ITSC » est une erreur ; le reste est signalé.
+            val versionLocale = localFinal?.let { Sonde.serveur(ServerStore.base(it.first, it.second, it.third)) }
+            val relaisOk = if (relaisFinal.isNotEmpty()) Sonde.relais(relaisFinal) else true
             runOnUiThread {
                 bouton.isEnabled = true
                 progression.visibility = View.GONE
-                when {
-                    resultat == null -> montrer(getString(R.string.err_unreachable), false)
-                    resultat.isEmpty() -> montrer(getString(R.string.err_not_itsc), false)
-                    else -> {
-                        ServerStore.enregistrer(this, https, hote, port)
-                        montrer(getString(R.string.ok_found, resultat), true)
-                        message.postDelayed({ ouvrirLogiciel() }, 700)
+                val lignes = ArrayList<String>()
+                var bloquant = false
+                if (localFinal != null) {
+                    when {
+                        versionLocale == null -> {
+                            if (relaisFinal.isEmpty()) { lignes.add(getString(R.string.err_unreachable)); bloquant = true }
+                            else lignes.add(getString(R.string.warn_local))
+                        }
+                        versionLocale.isEmpty() -> { lignes.add(getString(R.string.err_not_itsc)); bloquant = true }
+                        else -> lignes.add(getString(R.string.ok_local, versionLocale))
                     }
+                }
+                if (relaisFinal.isNotEmpty()) {
+                    if (relaisOk) lignes.add(getString(R.string.ok_relay))
+                    else { lignes.add(getString(R.string.err_relay)); if (localFinal == null || versionLocale == null) bloquant = true }
+                }
+                if (bloquant) {
+                    montrer(lignes.joinToString("\n\n"), false)
+                } else {
+                    ServerStore.enregistrer(this, localFinal, relaisFinal, appairageFinal)
+                    lignes.add(getString(R.string.ok_saved))
+                    montrer(lignes.joinToString("\n\n"), true)
+                    message.postDelayed({ ouvrirLogiciel() }, 1200)
                 }
             }
         }.start()
-    }
-
-    /**
-     * Interroge /api/systeme/etat. Retourne la version du serveur si c'est bien ITSC Gestion,
-     * "" si le serveur répond mais n'est pas ITSC Gestion, null si injoignable.
-     */
-    private fun sonder(base: String): String? {
-        return try {
-            val cx = URL("$base/api/systeme/etat").openConnection() as HttpURLConnection
-            if (cx is HttpsURLConnection) {
-                // Serveur local à certificat auto-signé : accepté uniquement pour ce test.
-                val tout = arrayOf<TrustManager>(object : X509TrustManager {
-                    override fun checkClientTrusted(chain: Array<out X509Certificate>?, authType: String?) {}
-                    override fun checkServerTrusted(chain: Array<out X509Certificate>?, authType: String?) {}
-                    override fun getAcceptedIssuers(): Array<X509Certificate> = emptyArray()
-                })
-                val ctx = SSLContext.getInstance("TLS")
-                ctx.init(null, tout, SecureRandom())
-                cx.sslSocketFactory = ctx.socketFactory
-                cx.hostnameVerifier = javax.net.ssl.HostnameVerifier { _, _ -> true }
-            }
-            cx.connectTimeout = 5000
-            cx.readTimeout = 7000
-            cx.requestMethod = "GET"
-            cx.setRequestProperty("Accept", "application/json")
-            val code = cx.responseCode
-            val corps = (if (code in 200..299) cx.inputStream else cx.errorStream)
-                ?.bufferedReader()?.use { it.readText() } ?: ""
-            cx.disconnect()
-            if (code == 200 && corps.contains("\"installe\"")) {
-                Regex("\"version\"\\s*:\\s*\"([^\"]+)\"").find(corps)?.groupValues?.get(1) ?: "?"
-            } else ""
-        } catch (e: Exception) {
-            null
-        }
     }
 
     companion object {

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="connect_title">Ligação ao servidor</string>
-    <string name="connect_help">Introduza o endereço do servidor ITSC Gestion (o computador onde o programa está instalado) e a sua porta. Este ecrã só aparece na primeira abertura.</string>
+    <string name="connect_help">Indique o servidor da loja (rede local) e/ou o acesso remoto. A aplicação usa a rede local quando o telemóvel está ligado a ela, caso contrário o acesso remoto. Este ecrã só aparece na primeira abertura.</string>
     <string name="hint_host">Endereço IP ou nome do servidor (ex. 192.168.1.10)</string>
     <string name="hint_port">Porta</string>
     <string name="check_https">Ligação segura (HTTPS)</string>
-    <string name="btn_connect">Testar e ligar</string>
+    <string name="btn_connect">Testar e guardar</string>
     <string name="testing">A testar a ligação…</string>
     <string name="err_host">Introduza o endereço do servidor.</string>
     <string name="err_port">Porta inválida (de 1 a 65535).</string>
@@ -19,4 +19,23 @@
     <string name="leave_title">O que pretende fazer?</string>
     <string name="no_app">Nenhuma aplicação consegue abrir este ficheiro.</string>
     <string name="share_title">Partilhar</string>
+    <string name="section_local">Na loja (rede local)</string>
+    <string name="section_local_help">Endereço do PC onde o ITSC Gestion está instalado.</string>
+    <string name="section_remote">À distância (fora da rede local)</string>
+    <string name="section_remote_help">Endereço do relé e ligação de emparelhamento do DG (Administração › Acesso remoto › “Código QR para o telemóvel do DG”).</string>
+    <string name="hint_relay">Endereço do relé (ex. https://dg.meudominio.com)</string>
+    <string name="hint_pair">Ligação de emparelhamento (…/#ajout=…): cole-a ou leia o código QR</string>
+    <string name="btn_scan">Ler o código QR de emparelhamento</string>
+    <string name="err_need_one">Preencha pelo menos o servidor local ou o acesso remoto.</string>
+    <string name="err_relay_url">Endereço do relé inválido (ex. https://dg.meudominio.com).</string>
+    <string name="err_relay">Relé inacessível. Verifique o endereço e a ligação à Internet do telemóvel.</string>
+    <string name="err_pair">Ligação de emparelhamento inválida: deve conter “#ajout=”.</string>
+    <string name="ok_local">Servidor local: ITSC Gestion versão %1$s encontrado.</string>
+    <string name="ok_relay">Acesso remoto: relé acessível.</string>
+    <string name="ok_saved">Definições guardadas. A abrir…</string>
+    <string name="mode_local">Rede local: ligado ao servidor da loja</string>
+    <string name="mode_remote">Acesso remoto: através do relé</string>
+    <string name="searching">A procurar o servidor…</string>
+    <string name="change_settings">Alterar as definições do servidor</string>
+    <string name="warn_local">Servidor local inacessível neste momento (normal se não estiver na loja). Será usado automaticamente assim que o telemóvel estiver na rede da loja.</string>
 </resources>

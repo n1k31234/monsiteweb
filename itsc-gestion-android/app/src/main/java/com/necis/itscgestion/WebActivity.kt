@@ -46,9 +46,13 @@ class WebActivity : Activity() {
     private lateinit var erreur: View
     private lateinit var erreurDetail: TextView
 
-    private lateinit var base: String
-    private lateinit var hoteBase: String
-    private var portBase: Int = 0
+    // Origines autorisées dans la vue web : serveur local du magasin et relais d'accès distant.
+    private val origines = ArrayList<Pair<String, Int>>()
+    private var hoteLocal = ""
+    private var modeLocal = true
+    private var secours = false
+    private var enChargement = false
+    private var courante = ""
     private var echec = false
 
     private var selecteurFichiers: ValueCallback<Array<Uri>>? = null
@@ -57,12 +61,7 @@ class WebActivity : Activity() {
     @SuppressLint("SetJavaScriptEnabled", "AddJavascriptInterface")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val b = ServerStore.base(this)
-        if (b == null) { choisirAutreServeur(); return }
-        base = b
-        val u = Uri.parse(base)
-        hoteBase = u.host ?: ""
-        portBase = if (u.port == -1) (if (u.scheme == "https") 443 else 80) else u.port
+        if (!ServerStore.configure(this)) { choisirAutreServeur(); return }
 
         setContentView(R.layout.activity_web)
         window.statusBarColor = android.graphics.Color.parseColor("#073B5E")
@@ -71,9 +70,12 @@ class WebActivity : Activity() {
         erreur = findViewById(R.id.erreur)
         erreurDetail = findViewById(R.id.erreur_detail)
 
+        ServerStore.baseLocale(this)?.let { ajouterOrigine(it); hoteLocal = Uri.parse(it).host ?: "" }
+        ServerStore.relais(this).takeIf { it.isNotEmpty() }?.let { ajouterOrigine(it) }
+
         findViewById<Button>(R.id.bouton_reessayer).setOnClickListener {
             erreur.visibility = View.GONE
-            web.loadUrl(base)
+            demarrer()
         }
         findViewById<Button>(R.id.bouton_changer).setOnClickListener { choisirAutreServeur() }
 
@@ -111,8 +113,7 @@ class WebActivity : Activity() {
                 val u = request.url
                 val schema = u.scheme ?: ""
                 if (schema == "blob" || schema == "data" || schema == "about") return false
-                val interne = (schema == "http" || schema == "https") && u.host == hoteBase &&
-                    (if (u.port == -1) (if (schema == "https") 443 else 80) else u.port) == portBase
+                val interne = (schema == "http" || schema == "https") && origines.contains(Pair(u.host ?: "", portDe(u)))
                 if (interne) return false
                 // Lien externe (WhatsApp, e-mail, téléphone, site web…) : ouvert dans l'application adaptée.
                 try { startActivity(Intent(Intent.ACTION_VIEW, u)) } catch (_: ActivityNotFoundException) {}
@@ -121,15 +122,22 @@ class WebActivity : Activity() {
 
             override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
                 if (request.isForMainFrame) {
+                    // Serveur local injoignable (on n'est plus au magasin) : bascule sur l'accès distant.
+                    val urlRelais = ServerStore.urlRelais(this@WebActivity)
+                    if (modeLocal && !secours && urlRelais != null) {
+                        secours = true
+                        ouvrir(urlRelais, false)
+                        return
+                    }
                     echec = true
-                    erreurDetail.text = base + "\n" + error.description
+                    erreurDetail.text = (request.url?.let { it.scheme + "://" + it.host } ?: "") + "\n" + error.description
                     erreur.visibility = View.VISIBLE
                 }
             }
 
             override fun onReceivedSslError(view: WebView, handler: SslErrorHandler, error: SslError) {
                 // Certificat auto-signé d'un serveur local : accepté seulement pour le serveur enregistré.
-                if (Uri.parse(error.url).host == hoteBase) handler.proceed() else handler.cancel()
+                if (hoteLocal.isNotEmpty() && Uri.parse(error.url).host == hoteLocal) handler.proceed() else handler.cancel()
             }
         }
 
@@ -187,7 +195,53 @@ class WebActivity : Activity() {
             }
         }
 
-        if (savedInstanceState != null) web.restoreState(savedInstanceState) else web.loadUrl(base)
+        demarrer()
+    }
+
+    private fun ajouterOrigine(adresse: String) {
+        val u = Uri.parse(adresse)
+        origines.add(Pair(u.host ?: "", portDe(u)))
+    }
+
+    private fun portDe(u: Uri): Int =
+        if (u.port == -1) (if (u.scheme == "https") 443 else 80) else u.port
+
+    /**
+     * Choisit où aller : le serveur du magasin s'il répond (téléphone sur le réseau local),
+     * sinon l'accès à distance (relais). Reconnaît ainsi tout seul où se trouve l'utilisateur.
+     */
+    private fun demarrer() {
+        if (enChargement) return
+        enChargement = true
+        secours = false
+        barre.visibility = View.VISIBLE
+        barre.isIndeterminate = true
+        val local = ServerStore.baseLocale(this)
+        val relais = ServerStore.urlRelais(this)
+        Thread {
+            val versLocal = when {
+                local == null -> false
+                relais == null -> true          // pas d'accès distant : on essaie le local quoi qu'il arrive
+                else -> Sonde.serveur(local, 2500, 3500)?.isNotEmpty() == true
+            }
+            runOnUiThread {
+                enChargement = false
+                barre.isIndeterminate = false
+                barre.visibility = View.GONE
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                if (versLocal && local != null) ouvrir(local, true) else if (relais != null) ouvrir(relais, false)
+            }
+        }.start()
+    }
+
+    private fun ouvrir(adresse: String, local: Boolean) {
+        modeLocal = local
+        courante = adresse
+        echec = false
+        erreur.visibility = View.GONE
+        Toast.makeText(this, if (local) R.string.mode_local else R.string.mode_remote, Toast.LENGTH_SHORT).show()
+        CookieManager.getInstance().flush()
+        web.loadUrl(adresse)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -208,7 +262,7 @@ class WebActivity : Activity() {
         if (::web.isInitialized && web.canGoBack()) { web.goBack(); return }
         AlertDialog.Builder(this)
             .setTitle(R.string.leave_title)
-            .setItems(arrayOf(getString(R.string.change_server), getString(R.string.quit))) { _, quel ->
+            .setItems(arrayOf(getString(R.string.change_settings), getString(R.string.quit))) { _, quel ->
                 if (quel == 0) choisirAutreServeur() else finish()
             }
             .setNegativeButton(android.R.string.cancel, null)
@@ -216,8 +270,6 @@ class WebActivity : Activity() {
     }
 
     private fun choisirAutreServeur() {
-        ServerStore.oublier(this)
-        CookieManager.getInstance().removeAllCookies(null)
         startActivity(Intent(this, ConnectActivity::class.java).putExtra(ConnectActivity.EXTRA_CHANGER, true))
         finish()
     }

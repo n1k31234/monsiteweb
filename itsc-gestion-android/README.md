@@ -4,14 +4,20 @@ Client Android du logiciel ITSC Gestion : il affiche **la même interface que le
 (mêmes écrans, mêmes couleurs, même langue), adaptée au téléphone.
 
 ## Utilisation
-1. **Premier lancement** : saisir l'adresse IP (ou le nom) du PC serveur et le port (8450 par défaut).
-   L'application teste la connexion (« ITSC Gestion version x.y.z trouvé ») puis ouvre la page de connexion.
-2. **Lancements suivants** : on arrive directement sur la page de connexion (identifiant + mot de passe).
-3. **Changer de serveur** : sur la page de connexion, touche *Retour* → « Changer de serveur ».
-   (Aussi proposé si le serveur est injoignable.)
+**Premier lancement** : un seul écran de réglages, avec deux parties (au moins une des deux) :
+- **Au magasin (réseau local)** : adresse IP (ou nom) du PC serveur + port (8450 par défaut).
+- **À distance (hors du réseau local)** : adresse du relais + lien d'appairage du DG
+  (Administration › Accès distant › « QR code pour le téléphone du DG »). Le lien peut être collé,
+  ou le QR code scanné avec le bouton « Scanner le QR code d'appairage » (l'adresse du relais est alors remplie toute seule).
 
-Le téléphone doit pouvoir joindre le serveur (même Wi-Fi que le PC, ou accès distant configuré).
-Le pare-feu du PC serveur doit autoriser le port choisi.
+Chaque partie est testée avant l'enregistrement.
+
+**Ensuite, tout est automatique** : à chaque ouverture, l'application cherche d'abord le serveur du magasin ;
+s'il répond (téléphone sur le Wi-Fi du magasin) elle ouvre le logiciel **en local** ; sinon elle ouvre l'**accès distant**
+(application du DG via le relais). Si le serveur local disparaît en cours d'utilisation, elle bascule sur l'accès distant.
+Une petite bulle indique le mode (« Réseau local » / « Accès à distance »). Identifiant et mot de passe : ceux du logiciel.
+
+**Modifier les réglages** : touche *Retour* sur la page de connexion → « Modifier les réglages du serveur ».
 
 ## Ce qui est géré
 - Mise en page adaptative du logiciel ; langue et devise choisies dans Paramètres.

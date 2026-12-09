@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="connect_title">Verbindung zum Server</string>
-    <string name="connect_help">Geben Sie die Adresse des ITSC-Gestion-Servers (des Computers, auf dem die Software installiert ist) und seinen Port ein. Dieser Bildschirm erscheint nur beim ersten Öffnen.</string>
+    <string name="connect_help">Geben Sie den Server des Geschäfts (lokales Netzwerk) und/oder den Fernzugriff ein. Die App nutzt das lokale Netzwerk, wenn das Telefon damit verbunden ist, sonst den Fernzugriff. Dieser Bildschirm erscheint nur beim ersten Öffnen.</string>
     <string name="hint_host">IP-Adresse oder Name des Servers (z. B. 192.168.1.10)</string>
     <string name="hint_port">Port</string>
     <string name="check_https">Sichere Verbindung (HTTPS)</string>
-    <string name="btn_connect">Testen und verbinden</string>
+    <string name="btn_connect">Testen und speichern</string>
     <string name="testing">Verbindung wird getestet …</string>
     <string name="err_host">Geben Sie die Serveradresse ein.</string>
     <string name="err_port">Ungültiger Port (1 bis 65535).</string>
@@ -19,4 +19,23 @@
     <string name="leave_title">Was möchten Sie tun?</string>
     <string name="no_app">Keine App kann diese Datei öffnen.</string>
     <string name="share_title">Teilen</string>
+    <string name="section_local">Im Geschäft (lokales Netzwerk)</string>
+    <string name="section_local_help">Adresse des PCs, auf dem ITSC Gestion installiert ist.</string>
+    <string name="section_remote">Aus der Ferne (außerhalb des lokalen Netzwerks)</string>
+    <string name="section_remote_help">Adresse des Relais und Kopplungslink der Geschäftsführung (Verwaltung › Fernzugriff › „QR-Code für das Telefon der Geschäftsführung“).</string>
+    <string name="hint_relay">Adresse des Relais (z. B. https://dg.meinedomain.com)</string>
+    <string name="hint_pair">Kopplungslink (…/#ajout=…): einfügen oder QR-Code scannen</string>
+    <string name="btn_scan">Kopplungs-QR-Code scannen</string>
+    <string name="err_need_one">Füllen Sie mindestens den lokalen Server oder den Fernzugriff aus.</string>
+    <string name="err_relay_url">Ungültige Relais-Adresse (z. B. https://dg.meinedomain.com).</string>
+    <string name="err_relay">Relais nicht erreichbar. Prüfen Sie die Adresse und die Internetverbindung des Telefons.</string>
+    <string name="err_pair">Ungültiger Kopplungslink: er muss „#ajout=“ enthalten.</string>
+    <string name="ok_local">Lokaler Server: ITSC Gestion Version %1$s gefunden.</string>
+    <string name="ok_relay">Fernzugriff: Relais erreichbar.</string>
+    <string name="ok_saved">Einstellungen gespeichert. Wird geöffnet …</string>
+    <string name="mode_local">Lokales Netzwerk: mit dem Server des Geschäfts verbunden</string>
+    <string name="mode_remote">Fernzugriff: über das Relais</string>
+    <string name="searching">Server wird gesucht …</string>
+    <string name="change_settings">Servereinstellungen ändern</string>
+    <string name="warn_local">Lokaler Server derzeit nicht erreichbar (normal, wenn Sie nicht im Geschäft sind). Er wird automatisch genutzt, sobald das Telefon im Netzwerk des Geschäfts ist.</string>
 </resources>

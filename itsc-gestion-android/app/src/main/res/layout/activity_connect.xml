@@ -5,66 +5,114 @@
 
     <LinearLayout
         android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" android:padding="24dp" android:gravity="center_horizontal">
+        android:orientation="vertical" android:padding="20dp">
 
         <ImageView
-            android:layout_width="88dp" android:layout_height="88dp"
-            android:layout_marginTop="32dp" android:layout_marginBottom="16dp"
+            android:layout_width="80dp" android:layout_height="80dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="20dp" android:layout_marginBottom="8dp"
             android:contentDescription="@string/app_name"
             android:src="@drawable/ic_launcher" />
 
         <TextView
-            android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="@string/app_name" android:textColor="#073B5E"
-            android:textSize="26sp" android:textStyle="bold" />
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center" android:text="@string/app_name"
+            android:textColor="#073B5E" android:textSize="26sp" android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="20dp" android:text="@string/connect_title"
-            android:textColor="#0F2233" android:textSize="20sp" android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="6dp" android:text="@string/connect_help"
+            android:layout_marginTop="12dp" android:text="@string/connect_help"
             android:textColor="#52626F" android:textSize="15sp" />
 
-        <EditText
-            android:id="@+id/champ_hote"
+        <!-- Réseau local -->
+        <LinearLayout
             android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="20dp" android:hint="@string/hint_host"
-            android:inputType="textUri" android:imeOptions="actionNext"
-            android:singleLine="true" android:minHeight="52dp" />
+            android:layout_marginTop="16dp" android:orientation="vertical"
+            android:padding="16dp" android:background="#FFFFFF">
 
-        <EditText
-            android:id="@+id/champ_port"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" android:hint="@string/hint_port"
-            android:inputType="number" android:imeOptions="actionDone"
-            android:singleLine="true" android:text="8450" android:minHeight="52dp" />
+            <TextView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/section_local" android:textColor="#073B5E"
+                android:textSize="18sp" android:textStyle="bold" />
+            <TextView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="2dp" android:text="@string/section_local_help"
+                android:textColor="#52626F" android:textSize="14sp" />
 
-        <CheckBox
-            android:id="@+id/case_https"
+            <EditText
+                android:id="@+id/champ_hote"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="10dp" android:hint="@string/hint_host"
+                android:inputType="textUri" android:imeOptions="actionNext"
+                android:singleLine="true" android:minHeight="52dp" />
+
+            <EditText
+                android:id="@+id/champ_port"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="@string/hint_port" android:inputType="number"
+                android:imeOptions="actionNext" android:singleLine="true"
+                android:text="8450" android:minHeight="52dp" />
+
+            <CheckBox
+                android:id="@+id/case_https"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/check_https" android:minHeight="48dp" />
+        </LinearLayout>
+
+        <!-- Accès distant -->
+        <LinearLayout
             android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" android:text="@string/check_https"
-            android:minHeight="48dp" />
+            android:layout_marginTop="12dp" android:orientation="vertical"
+            android:padding="16dp" android:background="#FFFFFF">
+
+            <TextView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/section_remote" android:textColor="#073B5E"
+                android:textSize="18sp" android:textStyle="bold" />
+            <TextView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="2dp" android:text="@string/section_remote_help"
+                android:textColor="#52626F" android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/champ_relais"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="10dp" android:hint="@string/hint_relay"
+                android:inputType="textUri" android:imeOptions="actionNext"
+                android:singleLine="true" android:minHeight="52dp" />
+
+            <EditText
+                android:id="@+id/champ_lien"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="@string/hint_pair" android:inputType="textUri|textMultiLine"
+                android:minLines="2" android:maxLines="4" android:gravity="top|start"
+                android:minHeight="64dp" />
+
+            <Button
+                android:id="@+id/bouton_scanner"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:minHeight="52dp"
+                android:text="@string/btn_scan" />
+        </LinearLayout>
 
         <Button
             android:id="@+id/bouton_connecter"
             android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="12dp" android:minHeight="56dp"
-            android:text="@string/btn_connect" android:textColor="#1F1300" android:textStyle="bold"
-            android:backgroundTint="#F39A1E" />
+            android:layout_marginTop="16dp" android:minHeight="56dp"
+            android:text="@string/btn_connect" android:textColor="#1F1300"
+            android:textStyle="bold" android:backgroundTint="#F39A1E" />
 
         <ProgressBar
             android:id="@+id/progression"
             style="?android:attr/progressBarStyle"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
             android:layout_marginTop="16dp" android:visibility="gone" />
 
         <TextView
             android:id="@+id/message"
             android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="16dp" android:textSize="15sp"
-            android:visibility="gone" />
+            android:layout_marginTop="16dp" android:layout_marginBottom="24dp"
+            android:textSize="15sp" android:visibility="gone" />
     </LinearLayout>
 </ScrollView>
