@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <WebView
+        android:id="@+id/web"
+        android:layout_width="match_parent" android:layout_height="match_parent" />
+
+    <ProgressBar
+        android:id="@+id/barre"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="3dp"
+        android:max="100" android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/erreur"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="#EEF3F7" android:orientation="vertical"
+        android:gravity="center" android:padding="28dp" android:visibility="gone">
+
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center" android:text="@string/web_error_title"
+            android:textColor="#0F2233" android:textSize="20sp" android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/erreur_detail"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:gravity="center"
+            android:textColor="#52626F" android:textSize="15sp" />
+
+        <Button
+            android:id="@+id/bouton_reessayer"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="24dp" android:minHeight="52dp"
+            android:text="@string/retry" android:textColor="#1F1300" android:textStyle="bold"
+            android:backgroundTint="#F39A1E" />
+
+        <Button
+            android:id="@+id/bouton_changer"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:minHeight="52dp"
+            android:text="@string/change_server" />
+    </LinearLayout>
+</FrameLayout>

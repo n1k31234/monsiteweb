@@ -1,0 +1,51 @@
+name: APK Android ITSC Gestion
+
+on:
+  push:
+    branches: [android-itsc]
+    paths:
+      - 'itsc-gestion-android/**'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Compiler l'APK
+        run: gradle -p itsc-gestion-android assembleRelease --no-daemon --stacktrace
+
+      - name: Nommer l'APK
+        run: |
+          mkdir -p sortie
+          cp itsc-gestion-android/app/build/outputs/apk/release/app-release.apk sortie/ITSC-Gestion.apk
+          ls -la sortie
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ITSC-Gestion-apk
+          path: sortie/ITSC-Gestion.apk
+
+      - name: Publier dans « Releases » (téléchargement direct)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-build-${{ github.run_number }}
+          name: ITSC Gestion Android (build ${{ github.run_number }})
+          body: "APK à télécharger sur le téléphone, puis ouvrir pour l'installer (autoriser les sources inconnues si Android le demande)."
+          files: sortie/ITSC-Gestion.apk

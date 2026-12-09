@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ITSC Gestion</string>
+    <string name="connect_title">Connexion au serveur</string>
+    <string name="connect_help">Saisissez l\'adresse du serveur ITSC Gestion (celle de l\'ordinateur où le logiciel est installé) et son port. Cet écran n\'apparaît qu\'à la première ouverture.</string>
+    <string name="hint_host">Adresse IP ou nom du serveur (ex. 192.168.1.10)</string>
+    <string name="hint_port">Port</string>
+    <string name="check_https">Connexion sécurisée (HTTPS)</string>
+    <string name="btn_connect">Tester et se connecter</string>
+    <string name="testing">Test de la connexion…</string>
+    <string name="err_host">Saisissez l\'adresse du serveur.</string>
+    <string name="err_port">Port invalide (de 1 à 65535).</string>
+    <string name="err_unreachable">Serveur injoignable. Vérifiez l\'adresse et le port, que le téléphone est sur le même réseau (Wi-Fi) et que le serveur est démarré.</string>
+    <string name="err_not_itsc">Un serveur répond à cette adresse, mais ce n\'est pas ITSC Gestion.</string>
+    <string name="ok_found">ITSC Gestion version %1$s trouvé. Ouverture…</string>
+    <string name="web_error_title">Impossible de joindre le serveur</string>
+    <string name="retry">Réessayer</string>
+    <string name="change_server">Changer de serveur</string>
+    <string name="quit">Quitter</string>
+    <string name="leave_title">Que souhaitez-vous faire ?</string>
+    <string name="no_app">Aucune application ne peut ouvrir ce fichier.</string>
+    <string name="share_title">Partager</string>
+</resources>

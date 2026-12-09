@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="connect_title">Connect to the server</string>
+    <string name="connect_help">Enter the address of the ITSC Gestion server (the computer where the software is installed) and its port. This screen only appears the first time you open the app.</string>
+    <string name="hint_host">Server IP address or name (e.g. 192.168.1.10)</string>
+    <string name="hint_port">Port</string>
+    <string name="check_https">Secure connection (HTTPS)</string>
+    <string name="btn_connect">Test and connect</string>
+    <string name="testing">Testing the connection…</string>
+    <string name="err_host">Enter the server address.</string>
+    <string name="err_port">Invalid port (1 to 65535).</string>
+    <string name="err_unreachable">Server unreachable. Check the address and port, that the phone is on the same network (Wi-Fi) and that the server is running.</string>
+    <string name="err_not_itsc">A server answers at this address, but it is not ITSC Gestion.</string>
+    <string name="ok_found">ITSC Gestion version %1$s found. Opening…</string>
+    <string name="web_error_title">Cannot reach the server</string>
+    <string name="retry">Try again</string>
+    <string name="change_server">Change server</string>
+    <string name="quit">Quit</string>
+    <string name="leave_title">What would you like to do?</string>
+    <string name="no_app">No app can open this file.</string>
+    <string name="share_title">Share</string>
+</resources>

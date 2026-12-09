@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="connect_title">Ligação ao servidor</string>
+    <string name="connect_help">Introduza o endereço do servidor ITSC Gestion (o computador onde o programa está instalado) e a sua porta. Este ecrã só aparece na primeira abertura.</string>
+    <string name="hint_host">Endereço IP ou nome do servidor (ex. 192.168.1.10)</string>
+    <string name="hint_port">Porta</string>
+    <string name="check_https">Ligação segura (HTTPS)</string>
+    <string name="btn_connect">Testar e ligar</string>
+    <string name="testing">A testar a ligação…</string>
+    <string name="err_host">Introduza o endereço do servidor.</string>
+    <string name="err_port">Porta inválida (de 1 a 65535).</string>
+    <string name="err_unreachable">Servidor inacessível. Verifique o endereço e a porta, se o telemóvel está na mesma rede (Wi-Fi) e se o servidor está iniciado.</string>
+    <string name="err_not_itsc">Um servidor responde neste endereço, mas não é o ITSC Gestion.</string>
+    <string name="ok_found">ITSC Gestion versão %1$s encontrado. A abrir…</string>
+    <string name="web_error_title">Não é possível contactar o servidor</string>
+    <string name="retry">Tentar novamente</string>
+    <string name="change_server">Mudar de servidor</string>
+    <string name="quit">Sair</string>
+    <string name="leave_title">O que pretende fazer?</string>
+    <string name="no_app">Nenhuma aplicação consegue abrir este ficheiro.</string>
+    <string name="share_title">Partilhar</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="connect_title">Verbindung zum Server</string>
+    <string name="connect_help">Geben Sie die Adresse des ITSC-Gestion-Servers (des Computers, auf dem die Software installiert ist) und seinen Port ein. Dieser Bildschirm erscheint nur beim ersten Öffnen.</string>
+    <string name="hint_host">IP-Adresse oder Name des Servers (z. B. 192.168.1.10)</string>
+    <string name="hint_port">Port</string>
+    <string name="check_https">Sichere Verbindung (HTTPS)</string>
+    <string name="btn_connect">Testen und verbinden</string>
+    <string name="testing">Verbindung wird getestet …</string>
+    <string name="err_host">Geben Sie die Serveradresse ein.</string>
+    <string name="err_port">Ungültiger Port (1 bis 65535).</string>
+    <string name="err_unreachable">Server nicht erreichbar. Prüfen Sie Adresse und Port, ob das Telefon im selben Netzwerk (WLAN) ist und ob der Server läuft.</string>
+    <string name="err_not_itsc">Unter dieser Adresse antwortet ein Server, aber es ist nicht ITSC Gestion.</string>
+    <string name="ok_found">ITSC Gestion Version %1$s gefunden. Wird geöffnet …</string>
+    <string name="web_error_title">Server nicht erreichbar</string>
+    <string name="retry">Erneut versuchen</string>
+    <string name="change_server">Server wechseln</string>
+    <string name="quit">Beenden</string>
+    <string name="leave_title">Was möchten Sie tun?</string>
+    <string name="no_app">Keine App kann diese Datei öffnen.</string>
+    <string name="share_title">Teilen</string>
+</resources>

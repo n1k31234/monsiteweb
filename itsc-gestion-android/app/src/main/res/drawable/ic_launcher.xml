@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Même icône que le logiciel (icone.svg) : fond bleu foncé, « IT », bandeau bleu / orange -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="64" android:viewportHeight="64">
+    <path android:fillColor="#073B5E"
+        android:pathData="M14,0h36a14,14 0 0 1 14,14v36a14,14 0 0 1 -14,14h-36a14,14 0 0 1 -14,-14v-36a14,14 0 0 1 14,-14z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M15,18h6v22h-6z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M24,18h20v6h-7v16h-6v-16h-7z" />
+    <path android:fillColor="#02B0F5" android:pathData="M8,50h16v5h-16z" />
+    <path android:fillColor="#F39A1E" android:pathData="M24,50h16v5h-16z" />
+    <path android:fillColor="#2EA3D6" android:pathData="M40,50h16v5h-16z" />
+</vector>
