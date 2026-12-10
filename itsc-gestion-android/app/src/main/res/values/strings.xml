@@ -34,6 +34,8 @@
     <string name="ok_local">Serveur local : ITSC Gestion version %1$s trouvé.</string>
     <string name="ok_relay">Accès à distance : relais joignable.</string>
     <string name="ok_saved">Réglages enregistrés. Ouverture…</string>
+    <string name="serveur_retrouve">Serveur retrouvé sur le réseau : %1$s</string>
+    <string name="serveur_injoignable">Le serveur ne répond pas. Vérifiez qu'il est allumé et sur le même Wi-Fi : nouvel essai automatique toutes les 15 secondes.</string>
     <string name="mode_local">Réseau local : connecté au serveur du magasin</string>
     <string name="mode_remote">Accès à distance : via le relais</string>
     <string name="searching">Recherche du serveur…</string>

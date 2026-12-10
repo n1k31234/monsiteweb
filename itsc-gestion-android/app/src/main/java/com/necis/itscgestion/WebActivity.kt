@@ -132,6 +132,8 @@ class WebActivity : Activity() {
                     echec = true
                     erreurDetail.text = (request.url?.let { it.scheme + "://" + it.host } ?: "") + "\n" + error.description
                     erreur.visibility = View.VISIBLE
+                    relance.removeCallbacks(essai)
+                    relance.postDelayed(essai, 15000)
                 }
             }
 
@@ -219,19 +221,44 @@ class WebActivity : Activity() {
         val local = ServerStore.baseLocale(this)
         val relais = ServerStore.urlRelais(this)
         Thread {
-            val versLocal = when {
+            var base = local
+            var versLocal = when {
                 local == null -> false
-                relais == null -> true          // pas d'accès distant : on essaie le local quoi qu'il arrive
                 else -> Sonde.serveur(local, 2500, 3500)?.isNotEmpty() == true
+            }
+            // L'adresse enregistrée ne répond plus : le serveur a peut-être changé d'adresse IP (routeur, redémarrage).
+            // On le recherche sur le réseau du téléphone et on retient sa nouvelle adresse.
+            if (!versLocal && local != null && Sonde.serveur(local, 3000, 4000)?.isNotEmpty() != true) {
+                val trouve = Decouverte.chercher(ServerStore.port(this), ServerStore.https(this), ServerStore.hote(this))
+                if (trouve != null) {
+                    ServerStore.changerHote(this, trouve)
+                    base = ServerStore.baseLocale(this)
+                    versLocal = true
+                    runOnUiThread { Toast.makeText(this, getString(R.string.serveur_retrouve, trouve), Toast.LENGTH_LONG).show() }
+                }
             }
             runOnUiThread {
                 enChargement = false
                 barre.isIndeterminate = false
                 barre.visibility = View.GONE
                 if (isFinishing || isDestroyed) return@runOnUiThread
-                if (versLocal && local != null) ouvrir(local, true) else if (relais != null) ouvrir(relais, false)
+                if (versLocal && base != null) { ajouterOrigine(base); hoteLocal = Uri.parse(base).host ?: ""; ouvrir(base, true) }
+                else if (relais != null) ouvrir(relais, false)
+                else planifierNouvelEssai()
             }
         }.start()
+    }
+
+    // Serveur injoignable et pas d'accès distant : on réessaie tout seul toutes les 15 secondes (PC qui se réveille,
+    // Wi-Fi qui revient…), sans attendre que l'utilisateur appuie sur « Réessayer ».
+    private val relance = android.os.Handler(android.os.Looper.getMainLooper())
+    private val essai = Runnable { if (!isFinishing && !isDestroyed && echec) demarrer() }
+    private fun planifierNouvelEssai() {
+        echec = true
+        erreurDetail.text = getString(R.string.serveur_injoignable)
+        erreur.visibility = View.VISIBLE
+        relance.removeCallbacks(essai)
+        relance.postDelayed(essai, 15000)
     }
 
     private fun ouvrir(adresse: String, local: Boolean) {
@@ -253,6 +280,7 @@ class WebActivity : Activity() {
     override fun onResume() { super.onResume(); if (::web.isInitialized) web.onResume() }
 
     override fun onDestroy() {
+        relance.removeCallbacks(essai)
         if (::web.isInitialized) web.destroy()
         super.onDestroy()
     }

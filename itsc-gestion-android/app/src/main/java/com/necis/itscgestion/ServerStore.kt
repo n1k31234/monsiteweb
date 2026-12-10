@@ -47,6 +47,9 @@ object ServerStore {
         e.apply()
     }
 
+    /** Le serveur a changé d'adresse IP : on retient la nouvelle sans toucher au reste. */
+    fun changerHote(c: Context, hote: String) { prefs(c).edit().putString("hote", hote).apply() }
+
     /** Oublie les réglages : le prochain lancement redemande tout (les anciennes valeurs restent proposées). */
     fun oublier(c: Context) {
         val p = prefs(c)

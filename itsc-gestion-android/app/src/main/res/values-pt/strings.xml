@@ -33,6 +33,8 @@
     <string name="ok_local">Servidor local: ITSC Gestion versão %1$s encontrado.</string>
     <string name="ok_relay">Acesso remoto: relé acessível.</string>
     <string name="ok_saved">Definições guardadas. A abrir…</string>
+    <string name="serveur_retrouve">Servidor encontrado na rede: %1$s</string>
+    <string name="serveur_injoignable">O servidor não responde. Verifique se está ligado e na mesma rede Wi-Fi: nova tentativa automática de 15 em 15 segundos.</string>
     <string name="mode_local">Rede local: ligado ao servidor da loja</string>
     <string name="mode_remote">Acesso remoto: através do relé</string>
     <string name="searching">A procurar o servidor…</string>
