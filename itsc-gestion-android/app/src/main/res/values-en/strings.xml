@@ -35,6 +35,7 @@
     <string name="ok_saved">Settings saved. Opening…</string>
     <string name="serveur_retrouve">Server found on the network: %1$s</string>
     <string name="serveur_injoignable">The server does not answer. Check that it is switched on and on the same Wi-Fi: automatic retry every 15 seconds.</string>
+    <string name="bandeau_distant">Remote access: you are not on the shop network. The information comes from the server's last upload (the PC may be switched off).</string>
     <string name="mode_local">Local network: connected to the shop\'s server</string>
     <string name="mode_remote">Remote access: through the relay</string>
     <string name="searching">Looking for the server…</string>

@@ -35,6 +35,7 @@
     <string name="ok_saved">Einstellungen gespeichert. Wird geöffnet …</string>
     <string name="serveur_retrouve">Server im Netzwerk gefunden: %1$s</string>
     <string name="serveur_injoignable">Der Server antwortet nicht. Prüfen Sie, ob er eingeschaltet und im selben WLAN ist: automatischer neuer Versuch alle 15 Sekunden.</string>
+    <string name="bandeau_distant">Fernzugriff: Sie sind nicht im Netzwerk des Geschäfts. Die Informationen stammen vom letzten Upload des Servers (der PC kann ausgeschaltet sein).</string>
     <string name="mode_local">Lokales Netzwerk: mit dem Server des Geschäfts verbunden</string>
     <string name="mode_remote">Fernzugriff: über das Relais</string>
     <string name="searching">Server wird gesucht …</string>

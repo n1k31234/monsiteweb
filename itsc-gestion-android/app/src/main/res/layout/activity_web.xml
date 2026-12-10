@@ -7,6 +7,14 @@
         android:id="@+id/web"
         android:layout_width="match_parent" android:layout_height="match_parent" />
 
+    <TextView
+        android:id="@+id/bandeau"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="bottom" android:background="#F39A1E"
+        android:gravity="center" android:padding="6dp" android:text="@string/bandeau_distant"
+        android:textColor="#0F2233" android:textSize="13sp" android:textStyle="bold"
+        android:visibility="gone" />
+
     <ProgressBar
         android:id="@+id/barre"
         style="?android:attr/progressBarStyleHorizontal"

@@ -36,6 +36,7 @@
     <string name="ok_saved">Réglages enregistrés. Ouverture…</string>
     <string name="serveur_retrouve">Serveur retrouvé sur le réseau : %1$s</string>
     <string name="serveur_injoignable">Le serveur ne répond pas. Vérifiez qu'il est allumé et sur le même Wi-Fi : nouvel essai automatique toutes les 15 secondes.</string>
+    <string name="bandeau_distant">Accès à distance : vous n'êtes pas sur le réseau du magasin. Les informations viennent du dernier envoi du serveur (le PC peut être éteint).</string>
     <string name="mode_local">Réseau local : connecté au serveur du magasin</string>
     <string name="mode_remote">Accès à distance : via le relais</string>
     <string name="searching">Recherche du serveur…</string>

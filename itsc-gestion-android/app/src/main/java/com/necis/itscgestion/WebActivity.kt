@@ -45,6 +45,7 @@ class WebActivity : Activity() {
     private lateinit var barre: ProgressBar
     private lateinit var erreur: View
     private lateinit var erreurDetail: TextView
+    private lateinit var bandeau: TextView
 
     // Origines autorisées dans la vue web : serveur local du magasin et relais d'accès distant.
     private val origines = ArrayList<Pair<String, Int>>()
@@ -69,6 +70,8 @@ class WebActivity : Activity() {
         barre = findViewById(R.id.barre)
         erreur = findViewById(R.id.erreur)
         erreurDetail = findViewById(R.id.erreur_detail)
+        bandeau = findViewById(R.id.bandeau)
+        surveillerReseau()
 
         ServerStore.baseLocale(this)?.let { ajouterOrigine(it); hoteLocal = Uri.parse(it).host ?: "" }
         ServerStore.relais(this).takeIf { it.isNotEmpty() }?.let { ajouterOrigine(it) }
@@ -93,6 +96,7 @@ class WebActivity : Activity() {
             mediaPlaybackRequiresUserGesture = false
             mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
             cacheMode = WebSettings.LOAD_DEFAULT
+            userAgentString = userAgentString + " ITSCAndroid"   // la page de connexion y coche « Rester connecté » d'office
         }
         CookieManager.getInstance().setAcceptCookie(true)
         CookieManager.getInstance().setAcceptThirdPartyCookies(web, true)
@@ -249,6 +253,28 @@ class WebActivity : Activity() {
         }.start()
     }
 
+    // Changement de réseau (retour au magasin, départ, Wi-Fi coupé) : on choisit de nouveau où se connecter, sans attendre
+    // un nouveau lancement de l'application.
+    private var reseauActuel: android.net.Network? = null
+    private val debut = System.currentTimeMillis()
+    private val changement = Runnable { if (!isFinishing && !isDestroyed && ServerStore.configure(this)) demarrer() }
+    private fun surveillerReseau() {
+        val cm = getSystemService(android.content.Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager
+        try {
+            cm.registerDefaultNetworkCallback(object : android.net.ConnectivityManager.NetworkCallback() {
+                override fun onAvailable(network: android.net.Network) { signaler(network) }
+                override fun onLost(network: android.net.Network) { signaler(null) }
+            })
+        } catch (e: Exception) { /* sans surveillance : le choix se refait à chaque ouverture */ }
+    }
+    private fun signaler(reseau: android.net.Network?) {
+        if (reseau == reseauActuel) return
+        reseauActuel = reseau
+        if (System.currentTimeMillis() - debut < 4000) return      // premier réseau détecté au lancement
+        relance.removeCallbacks(changement)
+        relance.postDelayed(changement, 2500)                      // attend que la connexion soit stable
+    }
+
     // Serveur injoignable et pas d'accès distant : on réessaie tout seul toutes les 15 secondes (PC qui se réveille,
     // Wi-Fi qui revient…), sans attendre que l'utilisateur appuie sur « Réessayer ».
     private val relance = android.os.Handler(android.os.Looper.getMainLooper())
@@ -267,6 +293,8 @@ class WebActivity : Activity() {
         echec = false
         erreur.visibility = View.GONE
         Toast.makeText(this, if (local) R.string.mode_local else R.string.mode_remote, Toast.LENGTH_SHORT).show()
+        // Accès à distance : bandeau permanent, pour savoir que les données viennent du relais (le PC du magasin peut être éteint)
+        bandeau.visibility = if (local) View.GONE else View.VISIBLE
         CookieManager.getInstance().flush()
         web.loadUrl(adresse)
     }
