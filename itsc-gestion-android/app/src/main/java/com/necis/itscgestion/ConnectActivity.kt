@@ -152,18 +152,28 @@ class ConnectActivity : Activity() {
 
         val relaisFinal = relais
         val appairageFinal = appairage
-        val localFinal = local
+        val local0 = local
         Thread {
+            var localFinal = local0
+            // 0.63 — Android ne sait pas résoudre les noms « xxx.local » : si l'adresse saisie ne répond pas (nom .local,
+            // ancienne adresse IP), on cherche le serveur sur le réseau du téléphone et on enregistre son adresse IP.
+            localFinal?.let { l ->
+                if (Sonde.serveur(ServerStore.base(l.first, l.second, l.third)) == null) {
+                    val ip = Decouverte.chercher(l.third, l.first, l.second)
+                    if (ip != null) localFinal = Triple(l.first, ip, l.third)
+                }
+            }
+            val localCherche = localFinal
             // Le serveur local peut être injoignable simplement parce que le téléphone est hors du magasin :
             // seul un « serveur qui répond mais n'est pas ITSC » est une erreur ; le reste est signalé.
-            val versionLocale = localFinal?.let { Sonde.serveur(ServerStore.base(it.first, it.second, it.third)) }
+            val versionLocale = localCherche?.let { Sonde.serveur(ServerStore.base(it.first, it.second, it.third)) }
             val relaisOk = if (relaisFinal.isNotEmpty()) Sonde.relais(relaisFinal) else true
             runOnUiThread {
                 bouton.isEnabled = true
                 progression.visibility = View.GONE
                 val lignes = ArrayList<String>()
                 var bloquant = false
-                if (localFinal != null) {
+                if (localCherche != null) {
                     when {
                         versionLocale == null -> {
                             if (relaisFinal.isEmpty()) { lignes.add(getString(R.string.err_unreachable)); bloquant = true }
@@ -175,12 +185,12 @@ class ConnectActivity : Activity() {
                 }
                 if (relaisFinal.isNotEmpty()) {
                     if (relaisOk) lignes.add(getString(R.string.ok_relay))
-                    else { lignes.add(getString(R.string.err_relay)); if (localFinal == null || versionLocale == null) bloquant = true }
+                    else { lignes.add(getString(R.string.err_relay)); if (localCherche == null || versionLocale == null) bloquant = true }
                 }
                 if (bloquant) {
                     montrer(lignes.joinToString("\n\n"), false)
                 } else {
-                    ServerStore.enregistrer(this, localFinal, relaisFinal, appairageFinal)
+                    ServerStore.enregistrer(this, localCherche, relaisFinal, appairageFinal)
                     lignes.add(getString(R.string.ok_saved))
                     montrer(lignes.joinToString("\n\n"), true)
                     message.postDelayed({ ouvrirLogiciel() }, 1200)
