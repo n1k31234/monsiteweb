@@ -42,4 +42,5 @@
     <string name="searching">Recherche du serveur…</string>
     <string name="change_settings">Modifier les réglages du serveur</string>
     <string name="warn_local">Serveur local injoignable pour le moment (normal si vous n\'êtes pas au magasin). Il sera utilisé automatiquement dès que le téléphone sera sur le réseau du magasin.</string>
+    <string name="ouvrir_avec">Ouvrir avec</string>
 </resources>

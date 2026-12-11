@@ -186,8 +186,12 @@ class WebActivity : Activity() {
                 // Gérés par le pont JavaScript (voir injecterPont).
                 return@setDownloadListener
             }
+            val nom = URLUtil.guessFileName(url, contenu, mime)
+            if (mime.equals("application/pdf", true) || nom.endsWith(".pdf", true)) {
+                afficherPdfDepuisUrl(url, agent, nom)
+                return@setDownloadListener
+            }
             try {
-                val nom = URLUtil.guessFileName(url, contenu, mime)
                 val r = DownloadManager.Request(Uri.parse(url))
                 r.setMimeType(mime)
                 r.addRequestHeader("Cookie", CookieManager.getInstance().getCookie(url) ?: "")
@@ -202,6 +206,40 @@ class WebActivity : Activity() {
         }
 
         demarrer()
+    }
+
+    /** Télécharge le PDF dans le cache puis l'affiche directement dans le lecteur intégré. */
+    private fun afficherPdfDepuisUrl(url: String, agent: String, nom: String) {
+        Toast.makeText(this, nom, Toast.LENGTH_SHORT).show()
+        Thread {
+            try {
+                val c = java.net.URL(url).openConnection() as java.net.HttpURLConnection
+                c.setRequestProperty("Cookie", CookieManager.getInstance().getCookie(url) ?: "")
+                c.setRequestProperty("User-Agent", agent)
+                c.connectTimeout = 15000; c.readTimeout = 60000
+                val f = File(dossierPartage(), nomSur(nom))
+                c.inputStream.use { i -> f.outputStream().use { o -> i.copyTo(o) } }
+                runOnUiThread { ouvrirPdf(f, nom) }
+            } catch (e: Exception) {
+                // Repli : téléchargement classique
+                runOnUiThread {
+                    try {
+                        val r = DownloadManager.Request(Uri.parse(url))
+                        r.setMimeType("application/pdf")
+                        r.addRequestHeader("Cookie", CookieManager.getInstance().getCookie(url) ?: "")
+                        r.addRequestHeader("User-Agent", agent)
+                        r.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                        r.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, nom)
+                        (getSystemService(DOWNLOAD_SERVICE) as DownloadManager).enqueue(r)
+                    } catch (_: Exception) { Toast.makeText(this, R.string.no_app, Toast.LENGTH_SHORT).show() }
+                }
+            }
+        }.start()
+    }
+
+    private fun ouvrirPdf(f: File, nom: String) {
+        startActivity(Intent(this, PdfActivity::class.java)
+            .putExtra(PdfActivity.EXTRA_FICHIER, f.absolutePath).putExtra(PdfActivity.EXTRA_NOM, nom))
     }
 
     private fun ajouterOrigine(adresse: String) {
@@ -392,6 +430,7 @@ class WebActivity : Activity() {
             val f = try { ecrire(nom, donnees) } catch (e: Exception) { return }
             runOnUiThread {
                 val type = mime.ifEmpty { "application/octet-stream" }
+                if (type.equals("application/pdf", true) || nom.endsWith(".pdf", true)) { ouvrirPdf(f, nom); return@runOnUiThread }
                 val voir = Intent(Intent.ACTION_VIEW).setDataAndType(uriDe(f), type)
                     .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 try {
@@ -407,6 +446,28 @@ class WebActivity : Activity() {
                     }
                 }
             }
+        }
+
+        /** Lien externe (WhatsApp, site…) : ouvert par l'application du téléphone. */
+        @JavascriptInterface
+        fun ouvrirExterne(adresse: String) {
+            runOnUiThread {
+                try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(adresse))) }
+                catch (_: Exception) { Toast.makeText(this@WebActivity, R.string.no_app, Toast.LENGTH_LONG).show() }
+            }
+        }
+
+        /** Accès distant : enregistre le relais et le lien d'appairage du DG sur ce téléphone (sans scanner de QR code). */
+        @JavascriptInterface
+        fun configurerDistant(lien: String) {
+            val i = lien.indexOf("#ajout=")
+            if (i < 0) return
+            val relais = lien.substring(0, i).trimEnd('/')
+            val jeton = lien.substring(i + 1).takeWhile { !it.isWhitespace() }
+            if (!(relais.startsWith("https://") || relais.startsWith("http://")) || jeton.length < 8) return
+            val local = if (ServerStore.aLocal(this@WebActivity))
+                Triple(ServerStore.https(this@WebActivity), ServerStore.hote(this@WebActivity), ServerStore.port(this@WebActivity)) else null
+            ServerStore.enregistrer(this@WebActivity, local, relais, jeton)
         }
 
         /** Équivalent de navigator.share({ files, text }) : feuille de partage Android (WhatsApp…). */
@@ -465,6 +526,29 @@ class WebActivity : Activity() {
       return b64(b).then(function (d) { ITSCAndroid.ouvrir(nom || ('document' + ext(b.type)), b.type || '', d); });
     });
   }
+  // Liens « target=_blank » (ex. « Ouvrir le PDF » du récapitulatif) : la vue web les ignore ; on les traite ici.
+  function nomEntete(r, defaut) {
+    var cd = r.headers.get('Content-Disposition') || '';
+    var m = /filename\*?=(?:UTF-8'')?"?([^";]+)"?/i.exec(cd);
+    return m ? decodeURIComponent(m[1]) : defaut;
+  }
+  function ouvrirUrl(u) {
+    var a = document.createElement('a'); a.href = u; var abs = a.href;
+    if (abs.indexOf(location.origin) !== 0) { ITSCAndroid.ouvrirExterne(abs); return; }
+    fetch(abs, { credentials: 'include' }).then(function (r) {
+      return r.blob().then(function (b) { return { b: b, r: r }; });
+    }).then(function (x) {
+      if ((x.b.type || '').indexOf('text/html') === 0) { window.location.href = abs; return; }
+      return b64(x.b).then(function (d) {
+        ITSCAndroid.ouvrir(nomEntete(x.r, 'document' + ext(x.b.type)), x.b.type || '', d);
+      });
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a') : null;
+    if (!a || !a.href || a.target !== '_blank' || a.href.indexOf('blob:') === 0) return;
+    e.preventDefault(); e.stopPropagation(); ouvrirUrl(a.href);
+  }, true);
   navigator.canShare = function (d) { return !!(d && d.files && d.files.length); };
   navigator.share = function (d) {
     var fs = (d && d.files) ? Array.prototype.slice.call(d.files) : [];
@@ -480,6 +564,7 @@ class WebActivity : Activity() {
   var ouvre = window.open;
   window.open = function (url) {
     if (url && String(url).indexOf('blob:') === 0) { ouvrirBlob(String(url), ''); return null; }
+    if (url) { ouvrirUrl(String(url)); return null; }
     return ouvre.apply(window, arguments);
   };
 })();

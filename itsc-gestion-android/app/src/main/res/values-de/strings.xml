@@ -41,4 +41,5 @@
     <string name="searching">Server wird gesucht …</string>
     <string name="change_settings">Servereinstellungen ändern</string>
     <string name="warn_local">Lokaler Server derzeit nicht erreichbar (normal, wenn Sie nicht im Geschäft sind). Er wird automatisch genutzt, sobald das Telefon im Netzwerk des Geschäfts ist.</string>
+    <string name="ouvrir_avec">Öffnen mit</string>
 </resources>

@@ -41,4 +41,5 @@
     <string name="searching">Looking for the server…</string>
     <string name="change_settings">Change server settings</string>
     <string name="warn_local">Local server not reachable right now (normal if you are not at the shop). It will be used automatically as soon as the phone is on the shop\'s network.</string>
+    <string name="ouvrir_avec">Open with</string>
 </resources>
