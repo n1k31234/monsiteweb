@@ -1,1545 +1,419 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IT SERVICES & CREATIVE — Agence de communication | Lomé</title>
-<meta name="description" content="Agence de communication IT SERVICES & CREATIVE à Lomé, créative et innovante, offrant services informatiques, créatifs et développement web.">
-<meta property="og:title" content="IT SERVICES & CREATIVE">
-<meta property="og:description" content="Boostez votre visibilité avec IT SERVICES & CREATIVE, votre agence créative à Lomé.">
-<meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IT Services &amp; Creative — Logiciels, sites web et créations sur mesure</title>
+<meta name="description" content="IT Services & Creative, agence alliant expertise en informatique et services créatifs : logiciels de gestion (ITSC Gestion, FINOVA, SECURA), sites web, applications mobiles, identité visuelle et cadeaux personnalisés. Lomé, Togo et international.">
+<meta property="og:title" content="IT Services & Creative">
+<meta property="og:description" content="Logiciels de gestion, sites web, applications et créations sur mesure — Lomé, Togo et international.">
+<meta property="og:image" content="images/logiciels/finova.jpg">
+<meta name="theme-color" content="#0C4A74">
 <style>
-:root{
-  --font:"Poppins",sans-serif;
-  --blue:#04A1DF;        /* bleu du logo */
-  --blue-dark:#0479B0;
-  --orange:#F5960B;      /* orange du logo */
-  --orange-dark:#D97C00;
-  --accent:var(--orange);
-  --accent-dark:var(--orange-dark);
-  --bg:#ffffff;
-  --text:#111111;
+@font-face{font-family:N;src:url(fonts/nunito-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:N;src:url(fonts/nunito-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:N;src:url(fonts/nunito-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:N;src:url(fonts/nunito-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--nuit:#0C4A74;--bleu:#0A5A8C;--encre:#0B3A5C;--ciel:#1AA3E0;--cielpale:#DAF0FA;--orange:#F5A01A;--rouge:#C0392B;--vert:#1E7F4E;--fond:#EEF3F7;--champ:#E8F0FB;--gris:#5E6E7D;--bord:#d6e0e9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:N,system-ui,sans-serif;color:var(--encre);background:var(--fond);line-height:1.5}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.stripe{height:4px;background:linear-gradient(90deg,var(--ciel) 50%,var(--orange) 50%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;font-weight:800;font-size:15px;padding:12px 20px;border:0;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:var(--orange);color:var(--encre);box-shadow:0 6px 18px rgba(245,160,26,.35)}
+.btn.w{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.btn.b{background:var(--bleu);color:#fff}
+.btn.bl{border:1.5px solid var(--bleu);color:var(--bleu);background:#fff}
+.btn.wa{background:#25D366;color:#fff;box-shadow:0 6px 18px rgba(37,211,102,.3)}
+/* navigation */
+nav{background:#fff;position:sticky;top:0;z-index:50;box-shadow:0 1px 0 #e3e8ec}
+nav .wrap{display:flex;align-items:center;gap:24px;height:72px}
+.brand{display:flex;align-items:center;gap:10px}
+.lg{width:42px;height:42px;border-radius:10px;background:var(--bleu);color:#fff;font-weight:800;display:grid;place-items:center;position:relative;font-size:15px;flex:none}
+.lg:after{content:"";position:absolute;bottom:6px;left:9px;width:24px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--ciel) 50%,var(--orange) 50%)}
+.brand b{font-size:17px;font-weight:800;display:block;line-height:1.1}.brand small{font-size:11.5px;color:var(--gris)}
+nav ul{display:flex;gap:20px;list-style:none;margin-left:auto;font-weight:700;font-size:14.5px}
+nav ul a{padding:6px 0}
+nav ul a:hover,nav ul a.on{color:var(--bleu);box-shadow:0 3px 0 var(--orange)}
+.burger{display:none;margin-left:auto;width:42px;height:42px;border-radius:8px;border:1.5px solid var(--bord);background:#fff;place-items:center;cursor:pointer}
+/* accueil */
+.hero{position:relative;overflow:hidden;color:#fff;background:var(--nuit)}
+.hbg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s}
+.hbg.on{opacity:1}
+.hov{position:absolute;inset:0;background:radial-gradient(900px 500px at 85% 10%,rgba(26,163,224,.35),transparent 60%),linear-gradient(110deg,rgba(12,74,116,.95) 0%,rgba(10,90,140,.86) 45%,rgba(10,90,140,.55) 100%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:90px}
+.kicker{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:5px 14px;font-size:13px;font-weight:700}
+.hero h1{font-size:46px;line-height:1.12;font-weight:800;margin:18px 0 14px}
+.hero h1 span{color:var(--orange)}
+.lead{font-size:18px;opacity:.94;max-width:540px}
+.cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.chip{font-size:12.5px;font-weight:700;border-radius:20px;padding:5px 12px;border:1px solid;background:rgba(255,255,255,.08)}
+.shots{position:relative;height:430px}
+.shot{position:absolute;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(26,163,224,.4),0 0 40px rgba(26,163,224,.3),0 24px 60px rgba(0,0,0,.45);background:#fff}
+.shot img{display:block;width:100%}
+.shot .bar{height:22px;background:#fff;display:flex;align-items:center;gap:5px;padding:0 9px;font-size:10px;color:var(--gris);font-weight:700}
+.shot .bar i{width:7px;height:7px;border-radius:50%;background:#d6dee5}
+.s1{left:0;top:0;width:78%}.s2{right:0;top:120px;width:62%}
+.harr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.harr.l{left:18px}.harr.r{right:18px}
+.hdots{position:absolute;left:50%;transform:translateX(-50%);bottom:26px;display:flex;gap:7px;z-index:2}
+.hdots button{width:10px;height:10px;border-radius:5px;border:0;background:rgba(255,255,255,.5);cursor:pointer;transition:width .3s}
+.hdots button.on{width:28px;background:var(--orange)}
+.hero .stripe{position:absolute;left:0;right:0;bottom:0;z-index:2}
+/* sections */
+section{padding:80px 0}
+.st{text-align:center;max-width:740px;margin:0 auto 42px}
+.st small{color:var(--orange);font-weight:800;letter-spacing:1.5px;font-size:13px}
+.st h2{font-size:34px;font-weight:800;line-height:1.2;margin-top:6px}
+.st p{color:var(--gris);font-size:16.5px;margin-top:8px}
+/* à propos */
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:center}
+.apanel{position:relative;border-radius:16px;overflow:hidden;padding:30px;color:#fff;background:radial-gradient(500px 300px at 90% 0%,rgba(26,163,224,.45),transparent 60%),linear-gradient(135deg,var(--nuit),var(--bleu));box-shadow:0 20px 50px rgba(11,58,92,.25)}
+.apanel:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--ciel) 50%,var(--orange) 50%)}
+.apl{display:flex;gap:14px;align-items:center;margin-bottom:22px}
+.apl .lg{width:54px;height:54px;border-radius:14px;background:#fff;color:var(--bleu);font-size:19px}
+.apl b{font-size:20px;font-weight:800;display:block}.apl small{font-size:14px;opacity:.9}.apl em{color:var(--orange);font-style:normal;font-weight:800}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.agrid div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-top:3px solid var(--c);border-radius:12px;padding:16px}
+.agrid i{font-style:normal;font-size:24px;display:block}.agrid b{font-size:16px;display:block;margin-top:6px}.agrid span{font-size:13px;color:#cfe1ee}
+.atx{font-size:16.5px;color:#33485a;margin-bottom:12px}
+/* cartes */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(11,58,92,.08);display:flex;flex-direction:column;border-top:4px solid var(--c,var(--bleu));transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(11,58,92,.14)}
+.cimg{height:200px;background:var(--champ);overflow:hidden;position:relative}
+.cimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:0;transition:opacity .8s}
+.cimg img.on{opacity:1}
+.price{position:absolute;left:12px;bottom:12px;background:var(--orange);color:var(--encre);font-weight:800;font-size:12.5px;border-radius:6px;padding:4px 10px;box-shadow:0 4px 12px rgba(0,0,0,.25);z-index:1}
+.dots{position:absolute;right:12px;bottom:14px;display:flex;gap:5px;z-index:1}
+.dots i{width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.65);transition:width .3s}
+.dots i.on{background:#fff;width:18px}
+.cbd{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.tags{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:800;border-radius:6px;padding:3px 9px}
+.card h3{font-size:21px;font-weight:800}
+.card p.d{color:var(--gris);font-size:14.5px;margin:6px 0 12px}
+.card ul{list-style:none;font-size:14px;display:grid;gap:5px;margin-bottom:14px}
+.card li:before{content:"✓";color:var(--vert);font-weight:800;margin-right:8px}
+.ideal{font-size:13px;color:var(--gris);margin-bottom:14px}
+.card .btn{margin-top:auto;align-self:flex-start}
+.sub{font-size:20px;font-weight:800;margin:46px 0 18px;display:flex;align-items:center;gap:12px}
+.sub:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--bord),transparent)}
+.tabs{display:flex;gap:10px;justify-content:center;margin-bottom:26px;flex-wrap:wrap}
+.tabs button{border:1.5px solid var(--bord);border-radius:24px;padding:9px 18px;font-weight:800;font-size:14.5px;background:#fff;color:var(--encre);cursor:pointer;font-family:inherit}
+.tabs button.on{background:var(--bleu);color:#fff;border-color:var(--bleu);box-shadow:0 6px 16px rgba(10,90,140,.3)}
+.panel{display:none}.panel.on{display:grid}
+/* cadeaux */
+.gifts{background:radial-gradient(700px 400px at 10% 0%,rgba(245,160,26,.16),transparent 60%),linear-gradient(180deg,#fff8ec,#fff)}
+.ghead{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+.kick2{display:inline-block;background:#FDF0DA;color:#9a5b00;border:1px solid #f6cf8c;border-radius:20px;padding:5px 14px;font-weight:800;font-size:12.5px;letter-spacing:.8px}
+.ghead h2{font-size:38px;line-height:1.15;font-weight:800;margin:14px 0 12px}
+.ghead h2 span{color:var(--orange)}
+.ghead p{font-size:16.5px;color:#33485a}
+.occ{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}
+.occ span{background:#fff;border:1.5px solid #f3dcb3;border-radius:20px;padding:6px 12px;font-size:13.5px;font-weight:700}
+.mosaic{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:150px 150px 150px;gap:12px}
+.mosaic div{border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(11,58,92,.18)}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.mosaic div:hover img{transform:scale(1.06)}
+.m1{grid-row:1/3}.m2{grid-column:2}.m3{grid-column:3;grid-row:1/3}.m4{grid-column:2;grid-row:2/4}.m5{grid-row:3}.m6{grid-column:3;grid-row:3}
+.gcats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}
+.gcats a{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(11,58,92,.1);border-bottom:4px solid var(--orange);display:flex;flex-direction:column;transition:transform .2s}
+.gcats a:hover{transform:translateY(-4px)}
+.gcats img{width:100%;height:150px;object-fit:cover}
+.gcats b{font-size:16px;font-weight:800;padding:12px 14px 0}
+.gcats span{font-size:13px;color:var(--gris);padding:2px 14px}
+.gcats em{font-style:normal;font-weight:800;color:var(--bleu);font-size:13px;padding:8px 14px 14px}
+.howto{margin-top:46px;background:linear-gradient(135deg,var(--nuit),var(--bleu));border-radius:16px;padding:26px 30px;color:#fff;position:relative;overflow:hidden}
+.howto:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--ciel) 50%,var(--orange) 50%)}
+.howto h3{font-size:22px;font-weight:800;margin-bottom:16px}
+.hs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.hs b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--orange);color:var(--encre);font-weight:800}
+.hs h4{font-size:16px;margin:10px 0 2px}.hs p{font-size:13.5px;color:#cfe1ee}
+/* bandeau, galerie, méthode */
+.para{background:linear-gradient(rgba(12,74,116,.78),rgba(10,90,140,.78)),url(images/parallax/para.jpg) center/cover fixed;color:#fff;text-align:center;padding:90px 0}
+.para h2{font-size:38px;font-weight:800}.para p{color:var(--orange);font-weight:800;font-size:17px;margin-top:6px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gal button{border:0;padding:0;border-radius:12px;overflow:hidden;height:200px;box-shadow:0 1px 3px rgba(11,58,92,.12);cursor:zoom-in;background:#fff}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal button:hover img{transform:scale(1.06)}
+.lb{position:fixed;inset:0;background:rgba(4,14,28,.92);display:none;place-items:center;z-index:100;padding:30px;cursor:zoom-out}
+.lb.on{display:grid}.lb img{max-height:90vh;border-radius:10px}
+.dark{background:linear-gradient(135deg,var(--nuit),var(--bleu));color:#fff}
+.dark .st p{color:#cfe1ee}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:22px}
+.step b{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--orange);color:var(--encre);font-weight:800}
+.step h3{font-size:17px;margin:12px 0 4px}.step p{font-size:14px;color:#cfe1ee}
+.engag{display:flex;justify-content:center;gap:12px;margin-top:30px;flex-wrap:wrap}
+.engag span{font-size:13.5px;font-weight:700;border-radius:20px;padding:7px 14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25)}
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.cbox{background:#fff;border-radius:14px;padding:28px;box-shadow:0 1px 3px rgba(11,58,92,.08)}
+.cbox h3{font-size:22px;font-weight:800;margin-bottom:14px}
+.ci{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #eef2f5}
+.ci:last-of-type{border:0}
+.ci .ic{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;flex:none}
+.ci .ic svg{width:20px;height:20px}
+.ci small{display:block;font-size:11px;font-weight:800;color:var(--gris);letter-spacing:.5px}
+.ci b{font-size:16px}
+form label{display:block;font-size:12px;font-weight:800;color:var(--gris);margin:10px 0 4px}
+form input,form select,form textarea{width:100%;border:1.5px solid var(--bord);border-radius:8px;padding:11px 13px;font-size:15px;font-family:inherit;color:var(--encre);background:#fff}
+form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--ciel);box-shadow:0 0 0 3px rgba(26,163,224,.18)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fbtns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.fnote{font-size:12.5px;color:var(--gris);margin-top:10px}
+.ferr{color:var(--rouge);font-size:13px;font-weight:700;margin-top:8px;display:none}
+footer{background:var(--nuit);color:#cfe1ee;font-size:14px}
+footer .wrap{display:flex;align-items:center;gap:20px;padding:26px 28px;flex-wrap:wrap}
+footer b{color:#fff}
+.wafloat{position:fixed;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:40}
+/* apparition au défilement */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hbg,.cimg img{transition:none}}
+@media (max-width:980px){
+ .cards,.gcats{grid-template-columns:1fr 1fr}.gal{grid-template-columns:repeat(3,1fr)}
+ .hero .wrap,.ghead,.about{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+ nav ul{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:8px 28px 18px;box-shadow:0 12px 24px rgba(11,58,92,.12)}
+ nav ul.open{display:flex}nav ul a{display:block;padding:12px 0;border-bottom:1px solid #eef2f5}
+ .burger{display:grid}.navcta{display:none}
+ .hero .wrap{padding-top:36px;padding-bottom:60px}.hero h1{font-size:32px}.lead{font-size:16px}
+ .shots{height:250px}.s1{width:92%}.s2{width:70%;top:90px}.harr{display:none}
+ section{padding:54px 0}.st h2,.ghead h2{font-size:26px}
+ .cards,.steps,.contact,.hs,.row2{grid-template-columns:1fr}.gal,.gcats{grid-template-columns:1fr 1fr}
+ .para{background-attachment:scroll}
 }
-[data-theme="dark"]{
-  --bg:#111111;
-  --text:#f0f0f0;
-}
-*{margin:0;padding:0;box-sizing:border-box;font-family:var(--font);}
-body{background:var(--bg);color:var(--text);line-height:1.6;}
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:1000;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 5%;height:68px;background:transparent;
-  transition:all .4s cubic-bezier(.4,0,.2,1);
-}
-nav.scrolled{
-  background:rgba(10,10,20,.95);backdrop-filter:blur(20px);
-  box-shadow:0 4px 30px rgba(0,0,0,.3);height:58px;
-}
-nav .nav-logo img{height:44px;object-fit:contain;}
-nav .nav-links{display:flex;gap:2rem;list-style:none;margin:0;padding:0;}
-nav .nav-links a{
-  color:rgba(255,255,255,.85);text-decoration:none;font-weight:500;font-size:.9rem;
-  position:relative;padding-bottom:4px;transition:color .2s;
-}
-nav .nav-links a::after{
-  content:'';position:absolute;bottom:0;left:0;width:0;height:2px;
-  background:var(--accent);transition:width .3s ease;
-}
-nav .nav-links a:hover::after,
-nav .nav-links a.active::after{width:100%;}
-nav .nav-links a:hover,
-nav .nav-links a.active{color:#fff;}
-nav .nav-cta{
-  padding:.55rem 1.4rem;border-radius:50px;background:var(--accent);
-  color:#fff;font-weight:700;text-decoration:none;font-size:.88rem;
-  box-shadow:0 4px 15px rgba(0,0,0,.25);transition:all .3s ease;
-}
-nav .nav-cta:hover{transform:translateY(-2px);filter:brightness(1.1);}
-nav .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
-nav .burger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;transition:all .3s ease;}
-nav .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-nav .burger.open span:nth-child(2){opacity:0;}
-nav .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-.nav-links-wrap{display:flex;align-items:center;gap:1.6rem;}
-@media(max-width:1250px){nav .nav-links{gap:1.2rem;} nav .nav-links a{font-size:.85rem;}}
-@media(max-width:1120px){
-  .nav-links-wrap{display:none;}
-  nav .burger{display:flex;}
-  nav.mobile-open .nav-links-wrap{
-    display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;top:100%;left:0;right:0;
-    background:rgba(10,10,20,.97);backdrop-filter:blur(20px);
-    padding:1rem 0;border-top:1px solid rgba(255,255,255,.1);
-  }
-  nav.mobile-open .nav-links{flex-direction:column;gap:0;}
-  nav.mobile-open .nav-links a{display:block;padding:.9rem 2rem;border-bottom:1px solid rgba(255,255,255,.05);}
-  nav.mobile-open .nav-cta{margin:1rem 2rem;display:block;text-align:center;}
-}
-@media(max-width:768px){
-  .nav-links-wrap{display:none;}
-  .burger{display:flex;}
-  nav.mobile-open .nav-links-wrap{
-    display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;
-    background:rgba(10,10,20,.97);backdrop-filter:blur(20px);
-    padding:1rem 0;border-top:1px solid rgba(255,255,255,.1);
-  }
-  nav.mobile-open .nav-links{flex-direction:column;gap:0;}
-  nav.mobile-open .nav-links a{padding:.9rem 2rem;border-bottom:1px solid rgba(255,255,255,.05);}
-  nav.mobile-open .nav-cta{margin:1rem 2rem;display:block;text-align:center;}
-}
-
-/* HERO */
-#hero{position:relative;height:100vh;overflow:hidden;}
-.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:opacity 1s;opacity:0;}
-.hero-bg.active{opacity:1;}
-.hero-overlay{position:absolute;inset:0;background:rgba(0,0,0,.48);z-index:1;}
-.hero-content{
-  position:relative;z-index:2;height:100%;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;text-align:center;padding:2rem 5%;padding-top:68px;
-}
-.hero-content img{height:90px;object-fit:contain;filter:brightness(0) invert(1);margin-bottom:1.5rem;}
-.hero-content h1{
-  color:#fff;font-size:clamp(2.5rem,6vw,5rem);font-weight:800;
-  text-shadow:0 3px 12px rgba(0,0,0,.5);margin-bottom:1rem;line-height:1.1;
-}
-.hero-content p{
-  color:rgba(255,255,255,.9);font-size:clamp(1rem,2.5vw,1.5rem);
-  max-width:600px;margin-bottom:2.5rem;line-height:1.6;
-}
-.hero-content .cta-group a{
-  padding:1rem 2.5rem;border-radius:50px;text-decoration:none;font-weight:700;
-  transition:all .3s;
-}
-.hero-content .cta-group a:first-child{background:var(--accent);color:#fff;box-shadow:0 4px 20px rgba(0,0,0,.3);}
-.hero-content .cta-group a:last-child{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7);}
-.hero-dots{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:8px;}
-.hero-prev,.hero-next{
-  position:absolute;top:50%;transform:translateY(-50%);z-index:3;
-  background:rgba(255,255,255,.15);border:none;color:#fff;font-size:1.5rem;
-  width:44px;height:44px;border-radius:50%;cursor:pointer;backdrop-filter:blur(4px);
-}
-.hero-prev{left:1.5rem;}
-.hero-next{right:1.5rem;}
-
-/* PARALLAX */
-.parallax{
-  position:relative;background-size:cover;background-position:center;background-attachment:fixed;
-  min-height:600px;display:flex;align-items:center;justify-content:center;
-}
-.parallax::after{
-  content:'';position:absolute;inset:0;background:rgba(0,0,0,.45);
-}
-.parallax .parallax-content{
-  position:relative;z-index:1;color:#fff;text-align:center;padding:2rem;max-width:800px;
-}
-
-/* ABOUT (technique B) */
-#about{
-  display:grid;grid-template-columns:1fr 1fr;min-height:500px;
-}
-#about .about-img{
-  position:relative;overflow:hidden;
-}
-#about .about-img img{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-}
-#about .about-text{
-  padding:5rem 4rem;display:flex;flex-direction:column;justify-content:center;
-}
-
-/* SERVICES */
-#services{
-  position:relative;padding:6rem 5%;
-  background-image:url('images/services/services-bg.jpg');background-size:cover;background-position:center;
-}
-#services::before{
-  content:'';position:absolute;inset:0;background:rgba(0,0,0,.75);
-}
-#services .inner{
-  position:relative;z-index:1;max-width:960px;margin:0 auto;color:#fff;text-align:center;
-}
-#services h2{margin-bottom:.5rem;font-size:2rem;}
-#services p{margin-bottom:3rem;color:rgba(255,255,255,.65);}
-.acc-item{margin-bottom:1rem;border-radius:12px;overflow:hidden;}
-.acc-btn{
-  width:100%;display:flex;align-items:center;justify-content:space-between;
-  padding:1.3rem 1.6rem;background:rgba(255,255,255,.1);backdrop-filter:blur(8px);
-  border:1px solid rgba(255,255,255,.18);color:#fff;font-size:1rem;font-weight:700;
-  cursor:pointer;border-radius:12px;text-align:left;transition:background .3s;
-}
-.acc-btn:hover{background:rgba(255,255,255,.18);}
-.acc-arrow{transition:transform .3s;}
-.acc-item.open .acc-arrow{transform:rotate(180deg);}
-.acc-panel{max-height:0;overflow:hidden;transition:max-height .5s ease;}
-.acc-item.open .acc-panel{max-height:2000px;}
-.svc-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:1.2rem;padding:1.2rem;background:rgba(255,255,255,.05);
-  border:1px solid rgba(255,255,255,.1);border-top:none;border-radius:0 0 12px 12px;
-}
-@media(max-width:900px){.svc-grid{grid-template-columns:repeat(2,1fr)!important;}}
-@media(max-width:560px){.svc-grid{grid-template-columns:1fr!important;}}
-.svc-card{
-  background:#fff;border-radius:12px;overflow:hidden;
-  box-shadow:0 4px 20px rgba(0,0,0,.15);transition:transform .3s,box-shadow .3s;
-}
-.svc-card:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(0,0,0,.2);}
-.svc-img-wrap{position:relative;height:200px;overflow:hidden;}
-.svc-img{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1s;
-}
-.svc-img.svc-active{opacity:1;}
-.svc-img:not(.svc-active){opacity:0;}
-.svc-price{
-  position:absolute;top:10px;right:10px;background:var(--accent);
-  color:#fff;padding:3px 10px;border-radius:20px;font-size:.78rem;font-weight:700;
-}
-.svc-body{padding:1.2rem;}
-.svc-body h4{margin:0 0 .4rem;font-size:.95rem;color:#111;}
-.svc-body p{margin:0 0 .9rem;font-size:.83rem;color:#555;line-height:1.5;}
-.svc-btn{
-  display:inline-block;padding:.5rem 1.2rem;background:var(--accent);
-  color:#fff;border-radius:6px;text-decoration:none;font-size:.83rem;font-weight:600;
-}
-
-/* TEAM */
-#team{padding:6rem 5%;background:#f8f9ff;}
-#team .section-header{text-align:center;margin-bottom:3.5rem;}
-#team .section-header span{
-  font-size:.75rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent);
-}
-#team .section-header h2{
-  font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;color:#0f0f1a;margin-top:.5rem;
-}
-.team-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;max-width:1000px;margin:0 auto;
-}
-.team-card{
-  background:#fff;border-radius:20px;overflow:hidden;
-  box-shadow:0 4px 24px rgba(0,0,0,.07);transition:all .35s ease;
-}
-.team-card:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(0,0,0,.13);}
-.team-img-wrap{position:relative;height:260px;overflow:hidden;}
-.team-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s;}
-.team-card:hover .team-img-wrap img{transform:scale(1.05);}
-.team-overlay{
-  position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.65) 0%,transparent 55%);
-  opacity:0;transition:opacity .3s;display:flex;align-items:flex-end;justify-content:center;
-  padding-bottom:1.2rem;
-}
-.team-card:hover .team-overlay{opacity:1;}
-.team-overlay a{
-  color:#fff;font-size:.85rem;font-weight:600;text-decoration:none;padding:.5rem 1.2rem;
-  border:1px solid rgba(255,255,255,.5);border-radius:20px;
-}
-.team-info{padding:1.4rem 1.5rem;}
-.team-info h4{margin:0 0 .2rem;font-size:1rem;font-weight:800;color:#0f0f1a;}
-.team-role{
-  display:block;font-size:.78rem;font-weight:700;color:var(--accent);
-  text-transform:uppercase;letter-spacing:.5px;margin-bottom:.6rem;
-}
-.team-info p{margin:0;font-size:.83rem;color:#6b7280;line-height:1.6;}
-@media(max-width:768px){.team-grid{grid-template-columns:repeat(2,1fr)!important;}}
-@media(max-width:480px){.team-grid{grid-template-columns:1fr!important;}}
-
-/* TESTIMONIALS */
-#testimonials{
-  position:relative;background-image:url('images/temoignages/temoignages.jpg');
-  background-size:cover;background-position:center;
-}
-#testimonials::before{
-  content:'';position:absolute;inset:0;background:rgba(0,0,0,.55);
-}
-#testimonials .testi-content{
-  position:relative;z-index:1;color:#fff;padding:6rem 5%;max-width:800px;margin:0 auto;
-  text-align:center;
-}
-.testi-card{
-  background:rgba(255,255,255,.12);border-radius:12px;padding:2rem;
-  backdrop-filter:blur(10px);box-shadow:0 4px 20px rgba(0,0,0,.2);
-}
-.testi-card p{font-size:1.1rem;line-height:1.6;margin-bottom:1rem;}
-.testi-card .author{
-  font-weight:700;color:#fff;
-}
-
-/* FAQ (similar to accordion) */
-#faq{
-  padding:6rem 5%;background:#f4f5f9;
-}
-#faq .faq-inner{
-  max-width:960px;margin:0 auto;
-}
-.faq-item{margin-bottom:1rem;}
-.faq-question{
-  width:100%;display:flex;justify-content:space-between;align-items:center;
-  background:rgba(0,0,0,.07);padding:.8rem 1.2rem;border-radius:8px;
-  cursor:pointer;font-weight:600;transition:background .3s;
-}
-.faq-question:hover{background:rgba(0,0,0,.12);}
-.faq-answer{max-height:0;overflow:hidden;transition:max-height .4s ease;padding:0 1.2rem;}
-.faq-item.open .faq-answer{max-height:400px;padding-top:.8rem;}
-.faq-arrow{transition:transform .3s;}
-.faq-item.open .faq-arrow{transform:rotate(180deg);}
-
-/* CONTACT */
-#contact{
-  position:relative;min-height:650px;
-  background-image:url('images/contact/contact.jpg');background-size:cover;background-position:center;background-attachment:fixed;
-}
-#contact::before{
-  content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(5,5,20,.88),rgba(5,5,20,.65));
-}
-#contact .contact-inner{
-  position:relative;z-index:1;padding:6rem 5%;max-width:1100px;margin:0 auto;
-  display:grid;grid-template-columns:1fr 1.4fr;gap:5rem;align-items:start;
-}
-#contact .info{
-  color:#fff;padding-top:1rem;
-}
-#contact .info span{
-  font-size:.75rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:1rem;
-}
-#contact .info h2{
-  font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;margin-bottom:1rem;
-}
-#contact .info p{
-  color:rgba(255,255,255,.7);line-height:1.75;margin-bottom:2rem;
-}
-.contact-block{
-  display:flex;align-items:center;gap:0.8rem;margin-bottom:1rem;
-}
-.contact-block a{
-  color:#fff;text-decoration:none;font-weight:600;
-}
-.contact-form{
-  background:#fff;border-radius:24px;padding:3rem;box-shadow:0 32px 80px rgba(0,0,0,.35);position:relative;overflow:hidden;
-}
-.contact-form::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:4px;
-  background:linear-gradient(90deg,var(--accent),var(--accent-dark));
-}
-.contact-form h3{
-  font-size:1.3rem;font-weight:800;color:#0f0f1a;margin:.5rem 0 .3rem;
-}
-.contact-form p{
-  font-size:.82rem;color:#9ca3af;margin-bottom:2rem;
-}
-.field-wrap{display:flex;flex-direction:column;gap:0;}
-.field-label{
-  font-size:.8rem;font-weight:700;color:#374151;margin-bottom:.4rem;letter-spacing:.3px;
-}
-.field-input{
-  padding:.85rem 1.1rem;border:2px solid #f0f0f5;border-radius:12px;
-  font-size:.92rem;color:#111827;background:#fafafe;transition:all .25s;
-  outline:none;width:100%;box-sizing:border-box;
-}
-.field-input:focus{
-  border-color:var(--accent);background:#fff;box-shadow:0 0 0 4px rgba(108,99,255,.1);
-}
-.field-input.invalid{border-color:#ef4444;background:#fff5f5;}
-.field-err{display:none;color:#ef4444;font-size:.75rem;margin-top:4px;}
-.submit-btn{
-  padding:1.1rem;border:none;border-radius:14px;
-  background:linear-gradient(135deg,var(--accent),var(--accent-dark));
-  color:#fff;font-size:1.05rem;font-weight:800;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:.6rem;
-  box-shadow:0 6px 24px rgba(108,99,255,.4);transition:all .3s cubic-bezier(.4,0,.2,1);
-  position:relative;overflow:hidden;
-}
-.submit-btn .btn-shine{
-  position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);
-  transform:translateX(-100%);transition:transform .5s;
-}
-.submit-btn:hover:not(:disabled) .btn-shine{transform:translateX(100%);}
-.submit-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 10px 32px rgba(108,99,255,.5);}
-.submit-btn:disabled{opacity:.7;cursor:not-allowed;transform:none;}
-#contactSuccess{
-  display:none;text-align:center;padding:3rem 1rem;
-}
-#contactSuccess div{
-  width:70px;height:70px;background:linear-gradient(135deg,#d1fae5,#a7f3d0);
-  border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;font-size:2rem;
-}
-#contactSuccess h4{
-  font-size:1.2rem;font-weight:800;color:#065f46;margin-bottom:.5rem;
-}
-#contactSuccess p{
-  color:#047857;font-size:.9rem;line-height:1.7;
-}
-#rate-msg{
-  display:none;text-align:center;font-size:.82rem;color:#9ca3af;margin-top:.5rem;
-}
-
-/* GALLERY */
-#gallery{
-  padding:6rem 5%;background:#111;
-}
-#gallery h2{
-  color:#fff;text-align:center;margin-bottom:3rem;
-}
-.gallery-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:1000px;margin:0 auto;
-}
-.gal-item{
-  position:relative;overflow:hidden;cursor:pointer;border-radius:8px;
-}
-.gal-item img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .5s;}
-.gal-overlay{
-  position:absolute;inset:0;background:rgba(0,0,0,0);
-  display:flex;align-items:center;justify-content:center;
-  transition:background .3s;font-size:2rem;color:#fff;opacity:0;
-}
-.gal-item:hover .gal-overlay{background:rgba(0,0,0,.55);opacity:1;}
-.gal-item:hover img{transform:scale(1.07);}
-@media(max-width:768px){.gallery-grid{grid-template-columns:repeat(2,1fr)!important;}}
-@media(max-width:480px){.gallery-grid{grid-template-columns:1fr!important;}}
-
-/* LIGHTBOX */
-#lightbox{
-  display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);
-  z-index:9999;align-items:center;justify-content:center;
-}
-#lightbox img{
-  max-width:90vw;max-height:85vh;border-radius:8px;
-}
-
-/* FOOTER */
-footer{
-  background:#0a0a0a;color:#ccc;padding:2rem 5%;text-align:center;
-}
-footer a{color:#fff;text-decoration:none;}
-footer .social a{margin:0 .5rem;}
-
-/* DARK/LIGHT MODE */
-.toggle-theme{
-  cursor:pointer;background:none;border:none;color:#fff;font-size:1.2rem;
-}
-
-/* =========================================
-   PREMIUM RESPONSIVE FIX
-========================================= */
-
-html{
-  scroll-behavior:smooth;
-  scroll-padding-top:80px;
-}
-
-body{
-  overflow-x:hidden;
-}
-
-section{
-  width:100%;
-  overflow:hidden;
-}
-
-h1,h2,h3,h4{
-  line-height:1.2;
-}
-
-p{
-  word-break:break-word;
-}
-
-nav.mobile-open{
-  background:#0b0b14;
-}
-
-.svc-card{
-  transition:
-  transform .35s ease,
-  box-shadow .35s ease,
-  border-color .35s ease;
-}
-
-.svc-card:hover{
-  transform:translateY(-10px);
-}
-
-button,
-a{
-  -webkit-tap-highlight-color:transparent;
-}
-
-.svc-card,
-.team-card,
-.gal-item{
-  will-change:transform;
-}
-
-img{
-  max-width:100%;
-  height:auto;
-}
-
-.field-input,
-input,
-textarea,
-select{
-  font-size:16px;
-}
-
-@media(max-width:900px){
-
-  #about{
-    grid-template-columns:1fr;
-  }
-
-  #about .about-img{
-    min-height:320px;
-  }
-
-  #about .about-text{
-    padding:3rem 1.5rem;
-  }
-
-  #contact .contact-inner{
-    grid-template-columns:1fr;
-    gap:2rem;
-  }
-
-  .contact-form{
-    padding:2rem 1.2rem;
-    border-radius:20px;
-  }
-}
-
-@media(max-width:768px){
-
-  nav{
-    padding:0 1rem;
-  }
-
-  nav .nav-logo img{
-    height:38px;
-  }
-
-  nav.mobile-open .nav-links-wrap{
-    max-height:100vh;
-    overflow-y:auto;
-  }
-
-  #hero{
-    min-height:100svh;
-    height:auto;
-  }
-
-  .hero-content{
-    padding:7rem 1.5rem 4rem;
-  }
-
-  .hero-content h1{
-    font-size:2.2rem;
-  }
-
-  .hero-content p{
-    font-size:1rem;
-    max-width:100%;
-  }
-
-  .hero-content .cta-group{
-    display:flex;
-    flex-direction:column;
-    width:100%;
-    gap:1rem;
-  }
-
-  .hero-content .cta-group a{
-    width:100%;
-    text-align:center;
-  }
-
-  .hero-prev,
-  .hero-next{
-    display:none;
-  }
-
-  .hero-content img{
-    height:70px;
-  }
-
-  #services,
-  #team,
-  #gallery,
-  #faq{
-    padding:4rem 1rem;
-  }
-
-  .svc-card{
-    border-radius:16px;
-  }
-
-  .svc-body{
-    padding:1rem;
-  }
-
-  .svc-img-wrap{
-    height:220px;
-  }
-
-  .parallax,
-  #contact{
-    background-attachment:scroll;
-  }
-}
-
-
-/* SOLUTIONS LOGICIELLES — même style que Nos Services */
-#solutions{position:relative;padding:6rem 5%;background:#2b2b2b;}
-#solutions::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,.35);}
-#solutions .inner{position:relative;z-index:1;max-width:960px;margin:0 auto;color:#fff;text-align:center;}
-#solutions h2{margin-bottom:.5rem;font-size:2rem;}
-#solutions .inner>p{margin-bottom:3rem;color:rgba(255,255,255,.65);}
-#solutions .svc-grid{border-top:1px solid rgba(255,255,255,.1);border-radius:12px;}
-@media(max-width:768px){#solutions{padding:4rem 1rem;}}
 </style>
 </head>
 <body>
-<nav>
-  <div class="nav-logo"><img loading="lazy" src="LOGO_ENTREPRISE.png" alt="IT SERVICES & CREATIVE Logo" onerror="this.style.display='none'"></div>
-  <div class="nav-links-wrap">
-    <ul class="nav-links">
-      <li><a href="#hero" class="active">Accueil</a></li>
-      <li><a href="#about">À propos</a></li>
-      <li><a href="#solutions">Solutions</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#gallery">Galerie</a></li>
-      <li><a href="#team">Équipe</a></li>
-      <li><a href="#testimonials">Témoignages</a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <a href="#contact" class="nav-cta">Demandez un devis</a>
+
+<nav><div class="wrap">
+ <a class="brand" href="#accueil" aria-label="IT Services & Creative — accueil"><span class="lg">IT</span><span><b>IT Services &amp; Creative</b><small>Logiciels · Web · Créations</small></span></a>
+ <ul id="menu">
+  <li><a href="#accueil" class="on">Accueil</a></li><li><a href="#apropos">À propos</a></li><li><a href="#logiciels">Logiciels</a></li>
+  <li><a href="#services">Services</a></li><li><a href="#cadeaux">Cadeaux</a></li><li><a href="#realisations">Réalisations</a></li><li><a href="#contact">Contact</a></li>
+ </ul>
+ <a class="btn o navcta" href="#contact">Demander une démo</a>
+ <button class="burger" id="burger" aria-label="Ouvrir le menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B3A5C" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></nav>
+
+<header class="hero" id="accueil">
+ <div class="hbg on" style="background-image:url(images/hero/hero-1.jpg)"></div>
+ <div class="hbg" style="background-image:url(images/hero/hero-2.jpg)"></div>
+ <div class="hbg" style="background-image:url(images/hero/hero-3.jpg)"></div>
+ <div class="hov"></div>
+ <button class="harr l" aria-label="Image précédente">&#8249;</button><button class="harr r" aria-label="Image suivante">&#8250;</button>
+ <div class="wrap">
+  <div>
+   <span class="kicker">● IT Services &amp; Creative — Lomé · clients dans le monde entier</span>
+   <h1>Transformer les idées en <span>résultats concrets</span>.</h1>
+   <p class="lead">Une agence alliant expertise en informatique et services créatifs : logiciels de gestion, sites web, applications et créations visuelles, au Togo et à l'international.</p>
+   <div class="cta"><a class="btn o" href="#logiciels">Découvrir</a><a class="btn w" href="#contact">Nous contacter</a></div>
+   <div class="chips"><span class="chip" style="border-color:#7fd0f5">Logiciels PC &amp; Android</span><span class="chip" style="border-color:#ffc766">Sites web &amp; applications</span><span class="chip" style="border-color:#5fd39a">Créations sur mesure</span></div>
   </div>
-  <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
-  <button class="toggle-theme" title="Basculer thème">🌙</button>
-</nav>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-bg active" style="background-image:url('images/hero/hero-1.jpg');"></div>
-  <div class="hero-bg" style="background-image:url('images/hero/hero-2.jpg');"></div>
-  <div class="hero-bg" style="background-image:url('images/hero/hero-3.jpg');"></div>
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <img loading="lazy" src="LOGO_ENTREPRISE.png" alt="IT SERVICES & CREATIVE Logo" onerror="this.style.display='none'">
-    <h1>IT SERVICES & CREATIVE</h1>
-    <p> Transformer les idées en résultats concrets.</p>
-    <div class="cta-group">
-      <a href="#services">Découvrir</a>
-      <a href="#contact">Nous contacter</a>
-    </div>
+  <div class="shots" aria-hidden="true">
+   <div class="shot s1"><div class="bar"><i></i><i></i><i></i>&nbsp;FINOVA Desktop</div><img src="images/logiciels/finova.jpg" alt=""></div>
+   <div class="shot s2"><div class="bar"><i></i><i></i><i></i>&nbsp;SECURA by ITSC</div><img src="images/logiciels/secura.jpg" alt=""></div>
   </div>
-  <div class="hero-dots"></div>
-  <button class="hero-prev">&#8249;</button>
-  <button class="hero-next">&#8250;</button>
-</section>
+ </div>
+ <div class="hdots"><button class="on" aria-label="Image 1"></button><button aria-label="Image 2"></button><button aria-label="Image 3"></button></div>
+ <div class="stripe"></div>
+</header>
 
-<!-- À PROPOS -->
-<section id="about">
-  <div class="about-img"><img loading="lazy" src="https://images.pexels.com/photos/30689114/pexels-photo-30689114.jpeg?auto=compress&cs=tinysrgb&w=1200&h=900&fit=crop" alt="L'équipe IT SERVICES &amp; CREATIVE au travail"></div>
-  <div class="about-text">
-    <h2 style="color:#111;font-size:2rem;margin-bottom:.5rem;">À propos</h2>
-    <p style="color:#333;font-size:1rem;line-height:1.6;">
- IT Services & Creative est une agence innovante alliant expertise en informatique et services créatifs.
- Nous offrons des solutions personnalisées adaptées à chaque besoin, 
-qu'il s'agisse de services technologiques ou de créations sur mesure.
- Notre mission est de transformer les idées de nos clients en expériences mémorables.
-    </p>
-    <p style="color:#333;font-size:1rem;line-height:1.6;">
-      Aujourd’hui, nous travaillons avec des entreprises locales et internationales, en leur offrant un service sur‑mesure qui reflète leurs valeurs et leurs ambitions.
-    </p>
+<section id="apropos" style="background:#fff"><div class="wrap about">
+ <div class="apanel rv">
+  <div class="apl"><span class="lg">IT</span><div><b>IT Services &amp; Creative</b><small>Informatique <em>+</em> Créativité</small></div></div>
+  <div class="agrid">
+   <div style="--c:#7fd0f5"><i>💻</i><b>Logiciels</b><span>Gestion, finances, sécurité</span></div>
+   <div style="--c:#ffc766"><i>🌐</i><b>Web &amp; mobile</b><span>Sites, e-commerce, applications</span></div>
+   <div style="--c:#ffb0a6"><i>🎨</i><b>Créations</b><span>Identité visuelle, cadeaux personnalisés</span></div>
+   <div style="--c:#5fd39a"><i>🔧</i><b>Assistance</b><span>Installation, formation, maintenance</span></div>
   </div>
-</section>
+ </div>
+ <div class="rv">
+  <div class="st" style="text-align:left;margin:0 0 14px"><small>À PROPOS</small><h2>IT Services &amp; Creative</h2></div>
+  <p class="atx"><b>IT Services &amp; Creative</b> est une agence innovante alliant expertise en informatique et services créatifs. Nous offrons des solutions personnalisées adaptées à chaque besoin, qu'il s'agisse de services technologiques ou de créations sur mesure. Notre mission est de transformer les idées de nos clients en expériences mémorables.</p>
+  <p class="atx">Aujourd'hui, nous travaillons avec des entreprises locales et internationales, en leur offrant un service sur mesure qui reflète leurs valeurs et leurs ambitions.</p>
+ </div>
+</div></section>
 
-<!-- PARALLAX SÉPARATRICE 1 -->
-<section class="parallax" style="background-image:url('images/parallax/parallax-1.jpg');">
-  <div class="parallax-content"><h2 style="font-size:2.5rem;">Créativité sans limites</h2></div>
-</section>
+<section id="logiciels"><div class="wrap">
+ <div class="st rv"><small>NOS LOGICIELS</small><h2>Des solutions prêtes à l'emploi, pour votre métier</h2><p>Conçues à Lomé, utilisées partout : installées chez vous, utilisables sans connexion, avec formation et assistance à distance.</p></div>
+ <div class="cards" id="apps"></div>
+ <h3 class="sub">Versions métier</h3>
+ <div class="cards" id="metiers"></div>
+</div></section>
 
-<!-- SOLUTIONS LOGICIELLES -->
-<section id="solutions">
-  <div class="inner">
-    <h2>Nos Logiciels de Gestion</h2>
-    <p>Des solutions prêtes à l'emploi, adaptées à votre métier</p>
-    <div class="svc-grid">
-      <div class="svc-card">
-        <div class="svc-img-wrap">
-          <img loading="lazy" src="https://images.pexels.com/photos/30020992/pexels-photo-30020992.jpeg?auto=compress&cs=tinysrgb&w=900&h=560&fit=crop" class="svc-img svc-active" alt="ITSC Gestion">
-          <img loading="lazy" src="images/solutions/xprinter-xp-t80a.jpg" class="svc-img" alt="ITSC Gestion">
-          <img loading="lazy" src="https://images.pexels.com/photos/30688912/pexels-photo-30688912.jpeg?auto=compress&cs=tinysrgb&w=900&h=560&fit=crop" class="svc-img" alt="ITSC Gestion">
-          <span class="svc-price">Essai gratuit 21 jours</span>
-        </div>
-        <div class="svc-body">
-          <h4>🛒 ITSC Gestion</h4>
-          <p style="color:#333;text-align:left;">Gérez votre boutique ou votre supermarché simplement.<br>
-              ✅ Caisse &amp; tickets 80 mm (Xprinter XP-T80A)<br>
-              ✅ Stock et alertes de rupture<br>
-              ✅ Fonctionne sans internet<br>
-              ✅ Version PC &amp; Android<br>
-            <em>Idéal pour : petites boutiques, supermarchés, quincailleries.</em>
-          </p>
-          <a href="https://wa.me/22891493493?text=Bonjour%20IT%20SERVICES%20%26%20CREATIVE%2C%20je%20souhaite%20une%20d%C3%A9mo%20de%20%C2%AB%20ITSC%20Gestion%20%C2%BB." class="svc-btn" target="_blank" rel="noopener noreferrer">Demander une démo</a>
-        </div>
-      </div>
+<section id="services" style="background:#fff"><div class="wrap">
+ <div class="st rv"><small>NOS SERVICES</small><h2>Du logiciel sur mesure à la création visuelle</h2><p>Une seule équipe pour votre informatique et votre image, au Togo comme à l'international.</p></div>
+ <div class="tabs" role="tablist"><button class="on" data-tab="web" role="tab">💻 Développement web &amp; applications</button><button data-tab="crea" role="tab">🎨 Services créatifs</button></div>
+ <div class="cards panel on" id="web"></div>
+ <div class="cards panel" id="crea"></div>
+</div></section>
 
-      <div class="svc-card">
-        <div class="svc-img-wrap">
-          <img loading="lazy" src="https://images.pexels.com/photos/7875843/pexels-photo-7875843.jpeg?auto=compress&cs=tinysrgb&w=900&h=560&fit=crop" class="svc-img svc-active" alt="Logiciel cabinet d'huissier">
-          <img loading="lazy" src="https://images.pexels.com/photos/5668882/pexels-photo-5668882.jpeg?auto=compress&cs=tinysrgb&w=900&h=560&fit=crop" class="svc-img" alt="Logiciel cabinet d'huissier">
-          <span class="svc-price">Sur devis</span>
-        </div>
-        <div class="svc-body">
-          <h4>⚖️ Cabinet d'huissier</h4>
-          <p style="color:#333;text-align:left;">Retrouvez chaque dossier en quelques secondes.<br>
-              ✅ Dossiers, actes et significations<br>
-              ✅ Échéancier des audiences et délais<br>
-              ✅ Clients et débiteurs<br>
-              ✅ Facturation et recouvrements<br>
-            <em>Idéal pour : huissiers et commissaires de justice.</em>
-          </p>
-          <a href="https://wa.me/22891493493?text=Bonjour%20IT%20SERVICES%20%26%20CREATIVE%2C%20je%20souhaite%20une%20d%C3%A9mo%20de%20%C2%AB%20Logiciel%20cabinet%20d%27huissier%20%C2%BB." class="svc-btn" target="_blank" rel="noopener noreferrer">Demander une démo</a>
-        </div>
-      </div>
-
-      <div class="svc-card">
-        <div class="svc-img-wrap">
-          <img loading="lazy" src="https://images.pexels.com/photos/33052786/pexels-photo-33052786.jpeg?auto=compress&cs=tinysrgb&w=900&h=560&fit=crop" class="svc-img svc-active" alt="Logiciel agence immobilière">
-          <img loading="lazy" src="https://images.pexels.com/photos/31015267/pexels-photo-31015267.jpeg?auto=compress&cs=tinysrgb&w=900&h=560&fit=crop" class="svc-img" alt="Logiciel agence immobilière">
-          <span class="svc-price">Sur devis</span>
-        </div>
-        <div class="svc-body">
-          <h4>🏠 Agence immobilière</h4>
-          <p style="color:#333;text-align:left;">Suivez vos biens et vos loyers sans cahier.<br>
-              ✅ Biens à louer ou à vendre<br>
-              ✅ Propriétaires et locataires<br>
-              ✅ Loyers, impayés et quittances<br>
-              ✅ Contrats et commissions<br>
-            <em>Idéal pour : agences immobilières, gestionnaires de biens.</em>
-          </p>
-          <a href="https://wa.me/22891493493?text=Bonjour%20IT%20SERVICES%20%26%20CREATIVE%2C%20je%20souhaite%20une%20d%C3%A9mo%20de%20%C2%AB%20Logiciel%20agence%20immobili%C3%A8re%20%C2%BB." class="svc-btn" target="_blank" rel="noopener noreferrer">Demander une démo</a>
-        </div>
-      </div>
-
-      <div class="svc-card">
-        <div class="svc-img-wrap">
-          <img loading="lazy" src="https://images.pexels.com/photos/6303645/pexels-photo-6303645.jpeg?auto=compress&cs=tinysrgb&w=900&h=560&fit=crop" class="svc-img svc-active" alt="Logiciel clinique">
-          <img loading="lazy" src="https://images.pexels.com/photos/6097758/pexels-photo-6097758.jpeg?auto=compress&cs=tinysrgb&w=900&h=560&fit=crop" class="svc-img" alt="Logiciel clinique">
-          <span class="svc-price">Sur devis</span>
-        </div>
-        <div class="svc-body">
-          <h4>🏥 Clinique</h4>
-          <p style="color:#333;text-align:left;">Un accueil fluide et une caisse maîtrisée.<br>
-              ✅ Dossiers patients<br>
-              ✅ Rendez-vous et consultations<br>
-              ✅ Ordonnances<br>
-              ✅ Facturation, caisse et pharmacie<br>
-            <em>Idéal pour : cliniques, cabinets médicaux, centres de santé.</em>
-          </p>
-          <a href="https://wa.me/22891493493?text=Bonjour%20IT%20SERVICES%20%26%20CREATIVE%2C%20je%20souhaite%20une%20d%C3%A9mo%20de%20%C2%AB%20Logiciel%20clinique%20%C2%BB." class="svc-btn" target="_blank" rel="noopener noreferrer">Demander une démo</a>
-        </div>
-      </div>
-
-      <div class="svc-card">
-        <div class="svc-img-wrap">
-          <img loading="lazy" src="https://images.pexels.com/photos/17364034/pexels-photo-17364034.jpeg?auto=compress&cs=tinysrgb&w=900&h=560&fit=crop" class="svc-img svc-active" alt="Logiciel dépôt de boissons">
-          <img loading="lazy" src="https://images.pexels.com/photos/5881421/pexels-photo-5881421.jpeg?auto=compress&cs=tinysrgb&w=900&h=560&fit=crop" class="svc-img" alt="Logiciel dépôt de boissons">
-          <span class="svc-price">Sur devis</span>
-        </div>
-        <div class="svc-body">
-          <h4>🍾 Dépôt de boissons</h4>
-          <p style="color:#333;text-align:left;">Casiers, emballages et crédits qui tombent juste.<br>
-              ✅ Stock par casier ou bouteille<br>
-              ✅ Emballages consignés<br>
-              ✅ Ventes en gros et au détail<br>
-              ✅ Crédits clients et fournisseurs<br>
-            <em>Idéal pour : dépôts de boissons, grossistes, distributeurs.</em>
-          </p>
-          <a href="https://wa.me/22891493493?text=Bonjour%20IT%20SERVICES%20%26%20CREATIVE%2C%20je%20souhaite%20une%20d%C3%A9mo%20de%20%C2%AB%20Logiciel%20d%C3%A9p%C3%B4t%20de%20boissons%20%C2%BB." class="svc-btn" target="_blank" rel="noopener noreferrer">Demander une démo</a>
-        </div>
-      </div>
-
-      <div class="svc-card">
-        <div class="svc-img-wrap">
-          <img loading="lazy" src="https://images.pexels.com/photos/31820972/pexels-photo-31820972.jpeg?auto=compress&cs=tinysrgb&w=900&h=560&fit=crop" class="svc-img svc-active" alt="Logiciel établissement scolaire">
-          <img loading="lazy" src="https://images.pexels.com/photos/5905919/pexels-photo-5905919.jpeg?auto=compress&cs=tinysrgb&w=900&h=560&fit=crop" class="svc-img" alt="Logiciel établissement scolaire">
-          <span class="svc-price">Sur devis</span>
-        </div>
-        <div class="svc-body">
-          <h4>🎓 Établissement scolaire</h4>
-          <p style="color:#333;text-align:left;">Inscriptions simples et bulletins prêts à temps.<br>
-              ✅ Inscriptions des élèves<br>
-              ✅ Scolarité et paiements<br>
-              ✅ Notes et bulletins<br>
-              ✅ Emplois du temps et absences<br>
-            <em>Idéal pour : écoles, collèges, lycées.</em>
-          </p>
-          <a href="https://wa.me/22891493493?text=Bonjour%20IT%20SERVICES%20%26%20CREATIVE%2C%20je%20souhaite%20une%20d%C3%A9mo%20de%20%C2%AB%20Logiciel%20%C3%A9tablissement%20scolaire%20%C2%BB." class="svc-btn" target="_blank" rel="noopener noreferrer">Demander une démo</a>
-        </div>
-      </div>
-
-      <div class="svc-card">
-        <div class="svc-img-wrap">
-          <img loading="lazy" src="https://images.pexels.com/photos/5940713/pexels-photo-5940713.jpeg?auto=compress&cs=tinysrgb&w=900&h=560&fit=crop" class="svc-img svc-active" alt="Logiciel centre de formation">
-          <img loading="lazy" src="https://images.pexels.com/photos/5905751/pexels-photo-5905751.jpeg?auto=compress&cs=tinysrgb&w=900&h=560&fit=crop" class="svc-img" alt="Logiciel centre de formation">
-          <span class="svc-price">Sur devis</span>
-        </div>
-        <div class="svc-body">
-          <h4>📚 Centre de formation</h4>
-          <p style="color:#333;text-align:left;">Apprenants, paiements et présences sous contrôle.<br>
-              ✅ Apprenants et sessions<br>
-              ✅ Paiements par tranches<br>
-              ✅ Feuilles de présence<br>
-              ✅ Attestations et certificats<br>
-            <em>Idéal pour : centres de formation, instituts.</em>
-          </p>
-          <a href="https://wa.me/22891493493?text=Bonjour%20IT%20SERVICES%20%26%20CREATIVE%2C%20je%20souhaite%20une%20d%C3%A9mo%20de%20%C2%AB%20Logiciel%20centre%20de%20formation%20%C2%BB." class="svc-btn" target="_blank" rel="noopener noreferrer">Demander une démo</a>
-        </div>
-      </div>
-    </div>
+<section id="cadeaux" class="gifts"><div class="wrap">
+ <div class="ghead">
+  <div class="rv">
+   <span class="kick2">🎁 CADEAUX &amp; CRÉATIONS SUR MESURE</span>
+   <h2>Offrez un souvenir <span>unique</span>, fabriqué à partir de vos photos.</h2>
+   <p>Horloges, tableaux, cadres, décorations : chaque pièce est personnalisée avec vos photos, vos textes ou votre logo, puis fabriquée dans notre atelier à Lomé.</p>
+   <div class="occ"><span>🎂 Anniversaires</span><span>💍 Mariages</span><span>❤️ Saint-Valentin</span><span>👩 Fête des mères</span><span>👨 Fête des pères</span><span>🎄 Noël &amp; fin d'année</span><span>🎓 Diplômes</span><span>🏢 Cadeaux d'entreprise</span></div>
+   <div class="cta"><a class="btn wa" target="_blank" rel="noopener" data-wa="Bonjour IT Services & Creative, je souhaite commander un cadeau personnalisé.">💬 Commander sur WhatsApp</a><a class="btn bl" href="#crea-prix" data-open="crea">Voir les modèles et prix</a></div>
   </div>
-</section>
-
-<!-- SERVICES -->
-<section id="services">
-  <div class="inner">
-    <h2>Nos Services</h2>
-    <p>Cliquez sur une catégorie pour voir les détails</p>
-    <div class="accordion">
-
-      <!-- ═══ DÉVELOPPEMENT WEB & APPLICATION ═══ -->
-      <div class="acc-item">
-        <button class="acc-btn" onclick="toggleAcc(this)">
-          <span><span style="font-size:1.4rem;margin-right:.7rem;">💻</span>Développement web &amp; Application</span>
-          <span class="acc-arrow">▼</span>
-        </button>
-        <div class="acc-panel">
-          <div class="svc-grid">
-
-            <!-- Carte 1 : Site Vitrine -->
-            <div class="svc-card">
-              <div class="svc-img-wrap">
-                <img loading="lazy" src="images/services/services-informatiqu-1.jpg" class="svc-img svc-active" alt="Site Vitrine">
-                <img loading="lazy" src="images/services/services-informatiqu-2.jpg" class="svc-img" alt="Site Vitrine">
-                <span class="svc-price">À partir de 115 000 FCFA</span>
-              </div>
-              <div class="svc-body">
-                <h4>🌐 Site Vitrine</h4>
-                <p style="color:#333;text-align:left;">Présentez votre entreprise sur Internet avec élégance.<br>
-                  ✔️ Présentation de votre activité<br>
-                  ✔️ Galerie photos<br>
-                  ✔️ Formulaire de contact<br>
-                  ✔️ Intégration WhatsApp<br>
-                  ✔️ Version mobile responsive<br>
-                  <em>Idéal pour : commerçants, artisans, PME.</em>
-                </p>
-                <a href="#contact" class="svc-btn">En savoir plus</a>
-              </div>
-            </div>
-
-            <!-- Carte 2 : Site de Réservation -->
-            <div class="svc-card">
-              <div class="svc-img-wrap">
-                <img loading="lazy" src="images/services/re.jpg" class="svc-img svc-active" alt="Site de Réservation">
-                <img loading="lazy" src="images/services/reservation.jpg" class="svc-img" alt="Site de Réservation">
-                <span class="svc-price">À partir de 250 000 FCFA</span>
-              </div>
-              <div class="svc-body">
-                <h4>📅 Site de Réservation</h4>
-                <p style="color:#333;text-align:left;">Permettez à vos clients de prendre rendez-vous en ligne 24h/24.<br>
-                  ✅ Calendrier de réservation<br>
-                  ✅ Gestion des disponibilités<br>
-                  ✅ Notifications automatiques<br>
-                  ✅ Tableau de bord admin<br>
-                  <em>Idéal pour : hôtels, cabinets médicaux, salons de beauté.</em>
-                </p>
-                <a href="#contact" class="svc-btn">En savoir plus</a>
-              </div>
-            </div>
-
-            <!-- Carte 3 : Site E-commerce -->
-            <div class="svc-card">
-              <div class="svc-img-wrap">
-                <img loading="lazy" src="images/services/ecomerce11.jpg" class="svc-img svc-active" alt="E-commerce">
-                <img loading="lazy" src="images/services/ecomerce.jpg" class="svc-img" alt="E-commerce">
-                <span class="svc-price">À partir de 350 000 FCFA</span>
-              </div>
-              <div class="svc-body">
-                <h4>🛒 Site E-commerce</h4>
-                <p style="color:#333;text-align:left;">Vendez vos produits en ligne avec une boutique professionnelle.<br>
-                  ✅ Catalogue produits<br>
-                  ✅ Panier &amp; paiement sécurisé<br>
-                  ✅ Gestion des commandes<br>
-                  ✅ Tableau de bord vendeur<br>
-                  <em>Idéal pour : boutiques, artisans, grossistes.</em>
-                </p>
-                <a href="#contact" class="svc-btn">En savoir plus</a>
-              </div>
-            </div>
-
-            <!-- Carte 4 : Application Mobile -->
-            <div class="svc-card">
-              <div class="svc-img-wrap">
-                <img loading="lazy" src="images/services/app1.jpg" class="svc-img svc-active" alt="Application Mobile">
-                <img loading="lazy" src="images/services/app2.jpg" class="svc-img" alt="Application Mobile">
-                <span class="svc-price">À partir de 500 000 FCFA</span>
-              </div>
-              <div class="svc-body">
-                <h4>📱 Application Mobile</h4>
-                <p style="color:#333;text-align:left;">Développement d'apps Android &amp; iOS sur mesure pour votre activité.<br>
-                  ✅ Interface intuitive<br>
-                  ✅ Notifications push<br>
-                  ✅ Mode hors-ligne<br>
-                  ✅ Publication sur les stores<br>
-                  <em>Idéal pour : startups, services clients, livreurs.</em>
-                </p>
-                <a href="#contact" class="svc-btn">En savoir plus</a>
-              </div>
-            </div>
-
-            <!-- Carte 5 :✍️ Blog Professionnel-->
-            <div class="svc-card">
-              <div class="svc-img-wrap">
-                <img loading="lazy" src="images/services/blog1.jpg" class="svc-img svc-active" alt="Logiciel de Gestion">
-                <img loading="lazy" src="images/services/blog2.jpg" class="svc-img" alt="Logiciel de Gestion">
-                <span class="svc-price">À partir de 150 000 FCFA</span>
-              </div>
-              <div class="svc-body">
-                <h4>✍️ Blog Professionnel</h4>
-                <p style="color:#333;text-align:left;">Publiez des articles, actualités et contenus pour développer votre visibilité en ligne.<br>
-                  ✅ Gestion des articles<br>
-                  ✅ Catégories et tags <br>
-                  ✅ Moteur de recherche<br>
-                  ✅ Partage sur les réseaux sociaux <br>
-                  <em>Idéal pour :Médias, influenceurs, blogueurs, entreprises..</em>
-                </p>
-                <a href="#contact" class="svc-btn">En savoir plus</a>
-              </div>
-            </div>
-
-            <!-- Carte 6 : Maintenance & Support -->
-            <div class="svc-card">
-              <div class="svc-img-wrap">
-                <img loading="lazy" src="images/services/support.jpg" class="svc-img svc-active" alt="Maintenance">
-                <img loading="lazy" src="images/services/support2.jpg" class="svc-img" alt="Maintenance">
-                <span class="svc-price">À partir de 25 000 FCFA/mois</span>
-              </div>
-              <div class="svc-body">
-                <h4>🔧 Maintenance &amp; Support</h4>
-                <p style="color:#333;text-align:left;">Gardez votre site ou application toujours opérationnel.<br>
-                  ✅ Mises à jour régulières<br>
-                  ✅ Sauvegardes automatiques<br>
-                  ✅ Correction de bugs<br>
-                  ✅ Support technique dédié<br>
-                  <em>Idéal pour : tout type de site ou application.</em>
-                </p>
-                <a href="#contact" class="svc-btn">En savoir plus</a>
-              </div>
-            </div>
-
-          </div><!-- /.svc-grid -->
-        </div><!-- /.acc-panel -->
-      </div><!-- /.acc-item -->
-
-      <!-- ═══ SERVICES CRÉATIFS ═══ -->
-      <div class="acc-item">
-        <button class="acc-btn" onclick="toggleAcc(this)">
-          <span><span style="font-size:1.4rem;margin-right:.7rem;">🎨</span>Services Créatifs</span>
-          <span class="acc-arrow">▼</span>
-        </button>
-        <div class="acc-panel">
-          <div class="svc-grid">
-
-            <!-- Carte 1 : Identité Visuelle -->
-            <div class="svc-card">
-              <div class="svc-img-wrap">
-                <img loading="lazy" src="images/services/iv.jpg" class="svc-img svc-active" alt="Identité Visuelle">
-                <img loading="lazy" src="images/services/iv2.jpg" class="svc-img" alt="Identité Visuelle">
-                <span class="svc-price">À partir de 80 000 FCFA</span>
-              </div>
-              <div class="svc-body">
-                <h4>🎯 Identité Visuelle</h4>
-                <p style="color:#333;text-align:left;">Créez une image de marque forte et cohérente pour votre entreprise.<br>
-                  ✅ Logo professionnel<br>
-                  ✅ Charte graphique complète<br>
-                  ✅ Cartes de visite<br>
-                  ✅ Fichiers sources livrés<br>
-                  <em>Idéal pour : toute entreprise cherchant à se démarquer.</em>
-                </p>
-                <br>
-                <br>
-                <a href="#contact" class="svc-btn">En savoir plus</a>
-              </div>
-            </div>
-
-            <!-- Carte 2 : 🕐 Horloge Personnalisée
- -->
-            <div class="svc-card">
-              <div class="svc-img-wrap">
-                <img loading="lazy" src="images/services/hr1.jpg" class="svc-img svc-active" alt="Graphisme Print">
-                <img loading="lazy" src="images/services/hr2.jpg" class="svc-img" alt="Graphisme Print">
-                <span class="svc-price">À partir de 15 000 FCFA</span>
-              </div>
-              <div class="svc-body">
-                <h4>🕐 Horloge Personnalisée</h4>
-                <p style="color:#333;text-align:left;">
-Offrez bien plus qu'une simple horloge — offrez un souvenir unique. .<br>
-                  ✅ Photo et texte personnalisés selon vos souhaits<br>
-                  ✅ Idéale comme cadeau original et mémorable<br>
-                  ✅ Parfaite pour mariages, anniversaires <br>
-                  ✅ Disponible avec logo pour les entreprises<br>
-                  <em></em>
-                  <br>
-
-                </p>
-                <a href="#contact" class="svc-btn">En savoir plus</a>
-              </div>
-            </div>
-
-            <!-- Carte 3 : Tableaux photos personnalisés  -->
-            <div class="svc-card">
-              <div class="svc-img-wrap">
-                <img loading="lazy" src="images/services/tp1.jpg" class="svc-img svc-active" alt="Réseaux Sociaux">
-                <img loading="lazy" src="images/services/tp22.jpg" class="svc-img" alt="Réseaux Sociaux">
-                <span class="svc-price">À partir de ...</span>
-              </div>
-              <div class="svc-body">
-                <h4>Tableaux photos personnalisés </h4>
-                <p style="color:#333;text-align:left;">Le prix varie selon le modèle et la dimension<br>
-                  ✅ Modèle simple : à partir de 6.000f<br>
-                  ✅ Modèle sparkle ✨à partir de 9.000f<br>
-                  ✅ Modèle effet miroir à partir de 9.000f<br>
-                  ✅ Cadre vitré à partir de 5.000f<br>
-                  ✅ Plexiglas (effet miroir) à partir de 10.000f<br>
-                  ✅ Modèle luxe à partir de 12.000f<br>
-                  <em></em>
-                </p>
-                <a href="#contact" class="svc-btn">En savoir plus</a>
-              </div>
-            </div>
-
-            <!-- Cadre photo vitré -->
-            <div class="svc-card">
-              <div class="svc-img-wrap">
-                <img loading="lazy" src="images/services/vitre1.jpg" class="svc-img svc-active" alt="Photo Vidéo">
-                <img loading="lazy" src="images/services/vitre4.jpg" class="svc-img" alt="Photo Vidéo">
-                <span class="svc-price">À partir de 5000 FCFA</span>
-              </div>
-              <div class="svc-body">
-                <h4>Cadre Photo Vitré</h4>
-                <p style="color:#333;text-align:left;">Conçu avec une vitre élégante, ce cadre met en valeur vos images, mais nécessite une manipulation délicate en raison de sa fragilité.<br>
-                  ✅ Parfait pour décorer un salon<br>
-                  ✅ une chambre<br>
-                  ✅ un bureau<br>
-                  <br>
-                  <em>Un souvenir raffiné à offrir ou à s'offrir
-</em>
-                </p>
-                <a href="#contact" class="svc-btn">En savoir plus</a>
-              </div>
-            </div>
-
-            <!-- Modele sparkle -->
-            <div class="svc-card">
-              <div class="svc-img-wrap">
-                <img loading="lazy" src="images/services/sp.jpg" class="svc-img svc-active" alt="Campagne Pub">
-                <img loading="lazy" src="images/services/tp2.jpg" class="svc-img" alt="Campagne Pub">
-                <span class="svc-price">À partir de 9 000 FCFA</span>
-              </div>
-              <div class="svc-body">
-                <h4>Modele Sparkle✨</h4>
-                <p style="color:#333;text-align:left;">Ce tableau scintille de manière captivante lorsqu’il est exposé à une source lumineuse, créant un effet magique et unique.<br>
-                  ✅ Incassable<br>
-                  ✅ Cadeau Unique<br>
-                  ✅ Moderne<br>
-                  <br>
-                  <em>Idéal pour : anniversaires , mariage.</em>
-                </p>
-                <a href="#contact" class="svc-btn">En savoir plus</a>
-              </div>
-            </div>
-
-            <!-- Plexiglass -->
-            <div class="svc-card">
-              <div class="svc-img-wrap">
-                <img loading="lazy" src="images/services/pl.jpg" class="svc-img svc-active" alt="Rédaction">
-                <img loading="lazy" src="images/services/pl.jpg" class="svc-img" alt="Rédaction">
-                <span class="svc-price">À partir de 10 000 FCFA</span>
-              </div>
-              <div class="svc-body">
-                <h4>Plexiglass</h4>
-                <p style="color:#333;text-align:left;">Combine l'élégance de l'effet miroir avec la durabilité du plexiglas, offrant un rendu moderne et robuste..<br>
-                  ✅ Incassable<br>
-                  ✅ Cadeau Unique<br>
-                  ✅ Moderne<br>
-                  <br>
-                  <br>
-                  <em>Idéal pour : anniversaires , mariage.</em>
-                </p>
-                <a href="#contact" class="svc-btn">En savoir plus</a>
-              </div>
-            </div>
-
-          </div><!-- /.svc-grid -->
-        </div><!-- /.acc-panel -->
-      </div><!-- /.acc-item -->
-
-    </div><!-- /.accordion -->
+  <div class="mosaic rv">
+   <div class="m1"><img loading="lazy" src="images/services/tp2.jpg" alt="Tableau photo personnalisé"></div>
+   <div class="m2"><img loading="lazy" src="images/services/hr2.jpg" alt="Horloge photo personnalisée"></div>
+   <div class="m3"><img loading="lazy" src="images/services/sp.jpg" alt="Tableaux Sparkle"></div>
+   <div class="m4"><img loading="lazy" src="images/services/r9.jpg.jpeg" alt="Mur de cadres"></div>
+   <div class="m5"><img loading="lazy" src="images/services/r7.jpg.jpeg" alt="Tableau photo"></div>
+   <div class="m6"><img loading="lazy" src="images/services/rr1.jpg.jpeg" alt="Tableau citation"></div>
   </div>
-</section>
-
-
-<!-- PARALLAX SÉPARATRICE 2 -->
-<section class="parallax" style="background-image:url('images/para.jpg');">
-  <div class="parallax-content"><h2 style="font-size:2.5rem;">Innovation & Passion</h2></div>
-</section>
-
-<!-- GALERIE -->
-<section id="gallery">
-  <h2>Nos Réalisations</h2>
-  <div class="gallery-grid">
-    <div class="gal-item" data-src="images/galerie/vitrine.jpg">
-      <img loading="lazy" src="images/galerie/vitrine.jpg" alt="Réalisation 1">
-      <div class="gal-overlay"><span>🔍</span></div>
-    </div>
-    <div class="gal-item" data-src="images/galerie/blog.jpg">
-      <img loading="lazy" src="images/galerie/blog.jpg" alt="Réalisation 2">
-      <div class="gal-overlay"><span>🔍</span></div>
-    </div>
-    <div class="gal-item" data-src="images/galerie/r3.jpg">
-      <img loading="lazy" src="images/galerie/r3.jpg" alt="Réalisation 3">
-      <div class="gal-overlay"><span>🔍</span></div>
-    </div>
-    <div class="gal-item" data-src="images/galerie/r4.jpg">
-      <img loading="lazy" src="images/galerie/r4.jpg" alt="Réalisation 4">
-      <div class="gal-overlay"><span>🔍</span></div>
-    </div>
-    <div class="gal-item" data-src="images/galerie/r5.jpg">
-      <img loading="lazy" src="images/galerie/r5.jpg" alt="Réalisation 5">
-      <div class="gal-overlay"><span>🔍</span></div>
-    </div>
-    <div class="gal-item" data-src="images/galerie/r6.jpg">
-      <img loading="lazy" src="images/galerie/r6.jpg" alt="Réalisation 6">
-      <div class="gal-overlay"><span>🔍</span></div>
-    </div>
+ </div>
+ <div class="gcats" id="gcats"></div>
+ <div class="howto rv">
+  <h3>Commander en 4 étapes</h3>
+  <div class="hs">
+   <div><b>1</b><h4>Envoyez votre photo</h4><p>Par WhatsApp, avec votre texte ou votre logo.</p></div>
+   <div><b>2</b><h4>Choisissez le modèle</h4><p>Horloge, tableau, cadre… et la dimension.</p></div>
+   <div><b>3</b><h4>Validez l'aperçu</h4><p>Nous vous montrons le rendu avant fabrication.</p></div>
+   <div><b>4</b><h4>Recevez votre cadeau</h4><p>Retrait à Lomé ou livraison.</p></div>
   </div>
-</section>
+ </div>
+</div></section>
 
-<!-- ÉQUIPE -->
-<section id="team">
-  <div class="section-header">
-    <span>Notre Équipe</span>
-    <h2>Les personnes derrière IT SERVICES & CREATIVE</h2>
+<section class="para"><div class="wrap"><h2>Créativité sans limites</h2><p>Transformer les idées en résultats concrets.</p></div></section>
+
+<section id="realisations"><div class="wrap">
+ <div class="st rv"><small>NOS RÉALISATIONS</small><h2>Quelques projets livrés</h2></div>
+ <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="dark" id="methode"><div class="wrap">
+ <div class="st rv"><small>NOTRE MÉTHODE</small><h2>Un projet clair, étape par étape</h2><p>Vous validez chaque étape avant que nous passions à la suivante.</p></div>
+ <div class="steps rv">
+  <div class="step"><b>1</b><h3>Écoute</h3><p>Nous analysons votre activité et vos besoins réels.</p></div>
+  <div class="step"><b>2</b><h3>Maquette</h3><p>Vous voyez les écrans avant le développement et vous validez.</p></div>
+  <div class="step"><b>3</b><h3>Développement</h3><p>Livraisons par étapes, testées, avec vos retours à chaque phase.</p></div>
+  <div class="step"><b>4</b><h3>Installation &amp; suivi</h3><p>Formation de vos équipes, assistance et mises à jour.</p></div>
+ </div>
+ <div class="engag"><span>✓ Assistance à distance et sur place à Lomé</span><span>✓ Vos données restent chez vous</span><span>✓ Mises à jour sans réinstallation</span></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+ <div class="st rv"><small>CONTACT</small><h2>Parlons de votre projet</h2><p>Démonstration gratuite et sans engagement.</p></div>
+ <div class="contact">
+  <div class="cbox rv"><h3>IT Services &amp; Creative</h3>
+   <a class="ci" href="https://wa.me/22891493493" target="_blank" rel="noopener"><span class="ic" style="background:#e3f1ea"><svg viewBox="0 0 24 24" fill="none" stroke="#1E7F4E" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><div><small>TÉLÉPHONE / WHATSAPP</small><b>+228 91 49 34 93</b></div></a>
+   <a class="ci" href="tel:+22896123558"><span class="ic" style="background:#e3f1ea"><svg viewBox="0 0 24 24" fill="none" stroke="#1E7F4E" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><div><small>TÉLÉPHONE</small><b>+228 96 12 35 58</b></div></a>
+   <a class="ci" href="mailto:team.itsc.228@gmail.com"><span class="ic" style="background:var(--champ)"><svg viewBox="0 0 24 24" fill="none" stroke="#0A5A8C" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><small>E-MAIL</small><b>team.itsc.228@gmail.com</b></div></a>
+   <div class="ci"><span class="ic" style="background:#FDF0DA"><svg viewBox="0 0 24 24" fill="none" stroke="#b26b00" stroke-width="2"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><small>ADRESSE</small><b>Lomé, Togo — projets partout dans le monde</b></div></div>
   </div>
-  <div class="team-grid">
-    <div class="team-card">
-      <div class="team-img-wrap">
-        <img loading="lazy" src="images/equipe/image2.jpg" alt="Kouadio Aïssata">
-        <div class="team-overlay"><a href="#contact">Contacter</a></div>
-      </div>
-      <div class="team-info">
-        <h4>Kouadio Aïssata</h4>
-        <span class="team-role">Directrice Créative</span>
-        <p>Passionnée par le design et la communication, elle orchestre la stratégie visuelle de chaque projet.</p>
-      </div>
-    </div>
-    <div class="team-card">
-      <div class="team-img-wrap">
-        <img loading="lazy" src="images/equipe/image.jpg" alt="Moussa Mensah">
-        <div class="team-overlay"><a href="#contact">Contacter</a></div>
-      </div>
-      <div class="team-info">
-        <h4>Moussa Mensah</h4>
-        <span class="team-role">Chef de projet digital</span>
-        <p>Expert en solutions informatiques, il supervise le développement web et les infrastructures cloud.</p>
-      </div>
-    </div>
-    <div class="team-card">
-      <div class="team-img-wrap">
-        <img loading="lazy" src="images/equipe/image3.jpg" alt="Aminata Tava">
-        <div class="team-overlay"><a href="#contact">Contacter</a></div>
-      </div>
-      <div class="team-info">
-        <h4>Aminata Tava</h4>
-        <span class="team-role">Responsable Marketing</span>
-        <p>Spécialiste du positionnement de marque, elle développe les campagnes publicitaires et les contenus engageants.</p>
-      </div>
-    </div>
+  <div class="cbox rv"><h3>Écrivez-nous</h3>
+   <form id="cform" novalidate>
+    <div class="row2"><div><label for="f-nom">Nom et prénom *</label><input id="f-nom" required maxlength="100" autocomplete="name"></div>
+    <div><label for="f-tel">Téléphone</label><input id="f-tel" maxlength="30" autocomplete="tel" inputmode="tel"></div></div>
+    <label for="f-objet">Logiciel ou service souhaité</label>
+    <select id="f-objet"><option>Démonstration d'un logiciel</option><option>Logiciel sur mesure</option><option>Site web</option><option>Application mobile</option><option>Identité visuelle</option><option>Cadeau personnalisé</option><option>Maintenance</option><option>Autre</option></select>
+    <label for="f-msg">Votre message *</label><textarea id="f-msg" rows="4" required maxlength="1000"></textarea>
+    <div class="ferr" id="ferr">Merci d'indiquer votre nom et votre message.</div>
+    <div class="fbtns"><button class="btn wa" type="submit" data-via="wa">💬 Envoyer par WhatsApp</button><button class="btn bl" type="submit" data-via="mail">✉️ Envoyer par e-mail</button></div>
+    <p class="fnote">Votre message s'ouvre dans WhatsApp ou dans votre messagerie, prêt à être envoyé. Aucune donnée n'est enregistrée sur ce site.</p>
+   </form>
   </div>
-</section>
+ </div>
+</div></section>
 
-<!-- TÉMOIGNAGES -->
-<section id="testimonials">
-  <div class="testi-content">
-    <div class="testi-card">
-      <p>« IT SERVICES & CREATIVE a transformé notre présence en ligne, nos clients nous remarquent davantage et notre chiffre d’affaires a augmenté de 30 % en six mois. Leurs équipes sont réactives, créatives et toujours à l’écoute. »</p>
-      <div class="author">— Samuel K., PDG de SolarTech</div>
-    </div>
-    <div class="testi-card" style="margin-top:2rem;">
-      <p>« L’agence a su capter l’essence de notre marque et créer des visuels qui reflètent parfaitement notre identité méditerranéenne. Un vrai partenariat gagnant‑gagnant. »</p>
-      <div class="author">— Fatou B., Fondatrice de Café Soleil</div>
-    </div>
-  </div>
-</section>
+<footer><div class="stripe"></div><div class="wrap"><span class="lg">IT</span><div><b>IT Services &amp; Creative</b> · Lomé, Togo · www.itsc.tg · 91 49 34 93 · 96 12 35 58</div><div style="margin-left:auto">© <span id="yr">2026</span> IT Services &amp; Creative — Tous droits réservés</div></div></footer>
 
-<!-- FAQ -->
-<section id="faq">
-  <div class="faq-inner">
-    <h2 style="text-align:center;margin-bottom:2rem;">Questions fréquentes</h2>
-    <div class="faq-item">
-      <div class="faq-question" onclick="toggleFaq(this)">
-        <span>Quel est votre processus de création ?</span><span class="faq-arrow">▼</span>
-      </div>
-      <div class="faq-answer"><p>Nous commençons par un briefing détaillé, suivi d’une phase de recherche, de prototypage, puis de validation avant la livraison finale.</p></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-question" onclick="toggleFaq(this)">
-        <span>Offrez‑vous un support post‑livraison ?</span><span class="faq-arrow">▼</span>
-      </div>
-      <div class="faq-answer"><p>Oui, un support technique gratuit pendant 30 jours, puis un forfait de maintenance adapté à vos besoins.</p></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-question" onclick="toggleFaq(this)">
-        <span>Quels sont vos délais moyens ?</span><span class="faq-arrow">▼</span>
-      </div>
-      <div class="faq-answer"><p>Selon la complexité, nos projets s’étalent de 2 à 8 semaines, avec des jalons clairs à chaque étape.</p></div>
-    </div>
-  </div>
-</section>
+<a class="wafloat" href="https://wa.me/22891493493" target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.2l-.9 1.2c-.2.2-.4.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5.3-.5v-.5L9.2 7.3c-.2-.5-.4-.4-.6-.4H8c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4l-.8-.6zM12 2a10 10 0 0 0-8.6 15l-1.4 5 5.2-1.4A10 10 0 1 0 12 2z"/></svg></a>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="contact-inner">
-    <!-- Infos de contact -->
-    <div class="info">
-      <span>Contact</span>
-      <h2>Parlons de votre projet</h2>
-      <p>Remplissez le formulaire et nous vous répondrons sous 24 h ouvrées.</p>
-      <div class="contact-block">
-        <svg width="20" height="20" fill="#fff"><path d="M2 2h16v16H2z" fill="none"/><path d="M12 2v2h4v4h2V2zM8 2v2H4v4H2V2zM2 12v6h6v-2H4v-4H2zm12 0v4h-4v2h6v-6z"/></svg>
-        <a href="mailto:team.itsc.228@gmail.com">team.itsc.228@gmail.com</a>
-      </div>
-      <a href="https://wa.me/22891493493?text=Bonjour%20IT SERVICES & CREATIVE%2C%20je%20souhaite%20obtenir%20des%20informations."
-         target="_blank" rel="noopener noreferrer"
-         style="display:inline-flex;align-items:center;gap:0.8rem;padding:0.9rem 1.6rem;border-radius:12px;background:#25D366;color:white;text-decoration:none;font-weight:700;font-size:0.9rem;box-shadow:0 4px 20px rgba(37,211,102,0.4);transition:all .3s;margin-top:0.5rem;">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 0 00-3.48-8.413z"/></svg>
-        Nous contacter sur WhatsApp
-      </a>
-    </div>
-    <!-- Formulaire -->
-    <div class="contact-form" id="contactFormWrapper">
-      <form id="contactForm" novalidate>
-        <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;pointer-events:none;">
-        
-        <!-- NOM -->
-        <div class="field-wrap">
-          <label for="f-nom" class="field-label"><span style="color:var(--accent);">👤</span> Nom <span style="color:#ef4444;">*</span></label>
-          <input type="text" id="f-nom" name="nom" placeholder="Votre nom de famille" required maxlength="100" autocomplete="family-name" class="field-input">
-          <div id="err-nom" class="field-err">⚠ Veuillez entrer votre nom</div>
-        </div>
-        <!-- PRÉNOM -->
-        <div class="field-wrap">
-          <label for="f-prenom" class="field-label"><span style="color:var(--accent);">👤</span> Prénom <span style="color:#ef4444;">*</span></label>
-          <input type="text" id="f-prenom" name="prenom" placeholder="Votre prénom" required maxlength="100" autocomplete="given-name" class="field-input">
-          <div id="err-prenom" class="field-err">⚠ Veuillez entrer votre prénom</div>
-        </div>
-        <!-- ADRESSE MAIL -->
-        <div class="field-wrap">
-          <label for="f-email" class="field-label"><span style="color:var(--accent);">✉️</span> Adresse mail <span style="color:#ef4444;">*</span></label>
-          <input type="email" id="f-email" name="email" placeholder="votre@email.com" required maxlength="200" autocomplete="email" class="field-input">
-          <div id="err-email" class="field-err">⚠ Adresse email invalide</div>
-        </div>
-        <!-- MESSAGE -->
-        <div class="field-wrap">
-          <label for="f-message" class="field-label" style="display:flex;justify-content:space-between;">
-            <span><span style="color:var(--accent);">💬</span> Message <span style="color:#ef4444;">*</span></span>
-            <span id="char-count" style="font-weight:400;color:#9ca3af;font-size:0.75rem;">0/1000</span>
-          </label>
-          <textarea id="f-message" name="message" placeholder="Écrivez votre message ici..." required maxlength="1000" rows="5" class="field-input" style="resize:none;min-height:130px;line-height:1.6;"></textarea>
-          <div id="err-message" class="field-err">⚠ Message trop court (10 caractères min.)</div>
-        </div>
-        <button type="submit" id="contactSubmit" class="submit-btn">
-          <span id="btn-text">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="vertical-align:middle;margin-right:6px;">
-              <path d="M22 2L11 13M22 2L15 22L11 13M11 13L2 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            Envoyer mon message
-          </span>
-          <svg id="btn-spinner" style="display:none;width:20px;height:20px;animation:spin .7s linear infinite;" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="10" stroke="rgba(255,255,255,0.3)" stroke-width="3"/>
-            <path d="M12 2a10 10 0 0110 10" stroke="white" stroke-width="3" stroke-linecap="round"/>
-          </svg>
-        </button>
-        <div id="rate-msg"><span>⏳ Prochain envoi dans </span><strong id="countdown">30</strong><span>s</span></div>
-        <div id="form-error" style="display:none;padding:0.9rem;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:0.85rem;">
-          ⚠️ <span id="form-error-msg"></span>
-        </div>
-      </form>
-      <div id="contactSuccess">
-        <div>✅</div>
-        <h4>Message bien reçu !</h4>
-        <p>Merci. Nous vous répondrons dans les <strong>24h ouvrées</strong>.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <p>&copy; <span id="yr">2026</span> IT SERVICES & CREATIVE – Tous droits réservés.</p>
-  <p>team.itsc.228@gmail.com</p>
-</footer>
-
-<!-- Lightbox -->
-<div id="lightbox">
-  <img loading="lazy" id="lb-img" src="" alt="Lightbox image">
-  <button onclick="document.getElementById('lightbox').style.display='none'" style="position:absolute;top:1.5rem;right:1.5rem;background:rgba(255,255,255,0.15);border:none;color:white;font-size:1.8rem;width:48px;height:48px;border-radius:50%;cursor:pointer;">✕</button>
-</div>
+<div class="lb" id="lb"><img alt=""></div>
 
 <script>
+const WA='22891493493';
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const T=(a,b,c)=>`<span class="tag" style="background:${b};color:${c}">${a}</span>`;
+const px=id=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=900&h=560&fit=crop`;
+function card(c){
+ const imgs=c.imgs.map((s,i)=>`<img loading="lazy" src="${s}" alt="${c.alt||c.t.replace(/^\S+\s/,'')}" class="${i?'':'on'}">`).join('');
+ const dots=c.imgs.length>1?`<span class="dots">${c.imgs.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</span>`:'';
+ const msg=c.wa||`Bonjour IT Services & Creative, je souhaite des informations sur « ${c.t.replace(/^\S+\s/,'')} ».`;
+ return `<article class="card rv" style="--c:${c.col||'var(--bleu)'}"><div class="cimg">${imgs}${c.price?`<span class="price">${c.price}</span>`:''}${dots}</div><div class="cbd">${c.tags?`<div class="tags">${c.tags}</div>`:''}<h3>${c.t}</h3><p class="d">${c.d}</p><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul>${c.ideal?`<p class="ideal"><em>Idéal pour : ${c.ideal}</em></p>`:''}<a class="btn ${c.b||'o'}" href="${wa(msg)}" target="_blank" rel="noopener">${c.btn||'En savoir plus'}</a></div></article>`;
+}
+const demo=n=>`Bonjour IT Services & Creative, je souhaite une démo de « ${n} ».`;
+document.getElementById('apps').innerHTML=[
+ {t:'🛒 ITSC Gestion',col:'var(--orange)',imgs:[px(30020992),'images/solutions/xprinter-xp-t80a.jpg',px(30688912)],price:'Essai gratuit',tags:T('COMMERCE','#FDF0DA','#9a5b00')+T('PC &amp; ANDROID','#E1ECF4','#0A5A8C'),d:'Toute la gestion de votre entreprise réunie dans une seule solution.',l:['Caisse et tickets 80 mm (Xprinter XP-T80A), A4, A5','Stock, arrivages et alertes de rupture','Fonctionne sans Internet','Consultation à distance pour le dirigeant'],ideal:'boutiques, supermarchés, quincailleries',btn:'Demander une démo',wa:demo('ITSC Gestion')},
+ {t:'💰 FINOVA',imgs:['images/logiciels/finova.jpg'],price:'Nouveau',tags:T('FINANCES','#E1ECF4','#0A5A8C')+T('PERSO &amp; PRO','#DAF0FA','#0c7fb3'),d:'Votre argent, mieux organisé : espace personnel et espace professionnel séparés.',l:['Revenus, dépenses et portefeuilles','Budgets, épargne, opérations programmées','Dettes et créances','Statistiques, rapports et exports'],ideal:'particuliers, indépendants, petites entreprises',btn:'Demander une démo',wa:demo('FINOVA')},
+ {t:'🔐 SECURA',col:'var(--ciel)',imgs:['images/logiciels/secura.jpg'],price:'Bientôt',tags:T('SÉCURITÉ','#DAF0FA','#0c7fb3')+T('PC &amp; ANDROID','#E1ECF4','#0A5A8C'),d:'Le coffre-fort numérique de vos mots de passe, serveurs, réseaux et documents.',l:['Chiffrement fort, 100 % hors ligne','Synchronisation PC ↔ téléphone en Wi-Fi local','Serveurs, Wi-Fi, équipements réseau','Sauvegardes chiffrées'],ideal:'informaticiens, entreprises, particuliers',btn:'Être prévenu du lancement',b:'b',wa:'Bonjour IT Services & Creative, je souhaite être prévenu du lancement de SECURA.'},
+].map(card).join('');
+const M=[["⚖️ Cabinet d'huissier",[7875843,5668882],'Retrouvez chaque dossier en quelques secondes.',['Dossiers, actes et significations','Échéancier des audiences et délais','Clients et débiteurs','Facturation et recouvrements'],'huissiers et commissaires de justice',"Logiciel cabinet d'huissier"],
+['🏠 Agence immobilière',[33052786,31015267],'Suivez vos biens et vos loyers sans cahier.',['Biens à louer ou à vendre','Propriétaires et locataires','Loyers, impayés et quittances','Contrats et commissions'],'agences immobilières, gestionnaires de biens','Logiciel agence immobilière'],
+['🏥 Clinique',[6303645,6097758],'Un accueil fluide et une caisse maîtrisée.',['Dossiers patients','Rendez-vous et consultations','Ordonnances','Facturation, caisse et pharmacie'],'cliniques, cabinets médicaux, centres de santé','Logiciel clinique'],
+['🍾 Dépôt de boissons',[17364034,5881421],'Casiers, bouteilles vides et crédits qui tombent juste.',['Stock par casier ou bouteille','Bouteilles vides consignées','Ventes en gros et au détail','Crédits clients et fournisseurs'],'dépôts de boissons, grossistes, distributeurs','Logiciel dépôt de boissons'],
+['🎓 Établissement scolaire',[31820972,5905919],'Inscriptions simples et bulletins prêts à temps.',['Inscriptions des élèves','Scolarité et paiements','Notes et bulletins','Emplois du temps et absences'],'écoles, collèges, lycées','Logiciel établissement scolaire'],
+['📚 Centre de formation',[5940713,5905751],'Apprenants, paiements et présences sous contrôle.',['Apprenants et sessions','Paiements par tranches','Feuilles de présence','Attestations et certificats'],'centres de formation, instituts','Logiciel centre de formation']];
+document.getElementById('metiers').innerHTML=M.map(m=>card({t:m[0],imgs:m[1].map(px),d:m[2],l:m[3],ideal:m[4],price:'Sur devis',btn:'Demander une démo',wa:demo(m[5])})).join('');
+const W=[['🌐 Site Vitrine',['services-informatiqu-1.jpg','services-informatiqu-2.jpg'],'À partir de 115 000 FCFA','Présentez votre entreprise sur Internet avec élégance.',['Présentation de votre activité','Galerie photos et formulaire de contact','Intégration WhatsApp','Version mobile'],'commerçants, artisans, PME'],
+['📅 Site de Réservation',['re.jpg','reservation.jpg'],'À partir de 250 000 FCFA','Vos clients prennent rendez-vous en ligne, 24 h/24.',['Calendrier de réservation','Gestion des disponibilités','Notifications automatiques','Tableau de bord'],'hôtels, cabinets médicaux, salons de beauté'],
+['🛒 Site E-commerce',['ecomerce11.jpg','ecomerce.jpg'],'À partir de 350 000 FCFA','Vendez vos produits en ligne avec une boutique professionnelle.',['Catalogue produits','Panier et paiement sécurisé','Gestion des commandes','Tableau de bord vendeur'],'boutiques, artisans, grossistes'],
+['📱 Application Mobile',['app1.jpg','app2.jpg'],'À partir de 500 000 FCFA','Applications Android et iOS sur mesure pour votre activité.',['Interface intuitive','Notifications','Mode hors ligne','Publication sur les stores'],'startups, services clients, livreurs'],
+['✍️ Blog Professionnel',['blog1.jpg','blog2.jpg'],'À partir de 150 000 FCFA','Publiez articles et actualités pour développer votre visibilité.',['Gestion des articles','Catégories et étiquettes','Moteur de recherche','Partage sur les réseaux sociaux'],'médias, blogueurs, entreprises'],
+['🔧 Maintenance &amp; Support',['support.jpg','support2.jpg'],'À partir de 25 000 FCFA/mois','Gardez votre site ou application toujours opérationnel.',['Mises à jour régulières','Sauvegardes automatiques','Correction de bugs','Support technique dédié'],'tout site ou application']];
+const C=[['🎯 Identité Visuelle',['iv.jpg','iv2.jpg'],'À partir de 80 000 FCFA','Une image de marque forte et cohérente.',['Logo professionnel','Charte graphique complète','Cartes de visite','Fichiers sources livrés'],'toute entreprise qui veut se démarquer'],
+['🕐 Horloge Personnalisée',['hr1.jpg','hr2.jpg','r0.jpg.jpeg'],'À partir de 15 000 FCFA',"Bien plus qu'une horloge : un souvenir unique.",['Photo et texte personnalisés','Cadeau original et mémorable','Mariages, anniversaires',"Disponible avec logo d'entreprise"],''],
+['🖼️ Tableaux photos personnalisés',['tp1.jpg','tp22.jpg','r6.jpg.jpeg'],'À partir de 5 000 FCFA','Le prix varie selon le modèle et la dimension.',['Modèle simple : à partir de 6 000 FCFA','Sparkle ✨ et effet miroir : à partir de 9 000 FCFA','Plexiglas effet miroir : à partir de 10 000 FCFA','Modèle luxe : à partir de 12 000 FCFA'],''],
+['🪟 Cadre Photo Vitré',['vitre1.jpg','vitre4.jpg'],'À partir de 5 000 FCFA','Une vitre élégante qui met vos images en valeur.',['Parfait pour un salon','Une chambre ou un bureau','Souvenir raffiné à offrir'],''],
+['✨ Modèle Sparkle',['sp.jpg','tp2.jpg'],'À partir de 9 000 FCFA','Il scintille à la lumière pour un effet magique.',['Incassable','Cadeau unique','Moderne'],'anniversaires, mariages'],
+['🪞 Plexiglas',['pl.jpg'],'À partir de 10 000 FCFA',"L'effet miroir avec la solidité du plexiglas.",['Incassable','Cadeau unique','Moderne'],'anniversaires, mariages']];
+const S=(list,col)=>list.map(w=>card({t:w[0],imgs:w[1].map(f=>'images/services/'+f),price:w[2],d:w[3],l:w[4],ideal:w[5],col})).join('');
+document.getElementById('web').innerHTML=S(W);
+document.getElementById('crea').innerHTML=S(C,'var(--orange)');
+const G=[['hr1.jpg','Horloges photo','Votre photo, votre texte, votre logo','À partir de 15 000 FCFA'],['tp22.jpg','Tableaux photo','Simple, effet miroir, luxe','À partir de 6 000 FCFA'],['sp.jpg','Sparkle ✨','Scintille à la lumière','À partir de 9 000 FCFA'],['pl.jpg','Plexiglas','Effet miroir incassable','À partir de 10 000 FCFA'],['vitre4.jpg','Cadres vitrés &amp; murs de cadres','Salon, chambre, bureau','À partir de 5 000 FCFA'],['rr1.jpg.jpeg','Tableaux citations &amp; déco','Vos phrases, vos versets, vos slogans','Sur devis'],['r3.jpg.jpeg','Séries &amp; mini-cadres',"Collections, chambres d'enfants",'Sur devis'],['iv.jpg','Logos &amp; identité visuelle','Pour les entreprises','À partir de 80 000 FCFA']];
+document.getElementById('gcats').innerHTML=G.map(g=>`<a class="rv" href="${wa('Bonjour IT Services & Creative, je suis intéressé(e) par : '+g[1].replace('&amp;','&')+'.')}" target="_blank" rel="noopener"><img loading="lazy" src="images/services/${g[0]}" alt="${g[1].replace('&amp;','&')}"><b>${g[1]}</b><span>${g[2]}</span><em>${g[3]}</em></a>`).join('');
+document.getElementById('gal').innerHTML=['vitrine.jpg','blog.jpg','r3.jpg','r4.jpg','r5.jpg','r6.jpg','image.jpg','services-informatiqu-2.jpg'].map((g,i)=>`<button class="rv" data-src="images/galerie/${g}" aria-label="Agrandir la réalisation ${i+1}"><img loading="lazy" src="images/galerie/${g}" alt="Réalisation ${i+1}"></button>`).join('');
+document.querySelectorAll('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa));
+
+// diaporama de l'accueil
+let hi=0;const hb=[...document.querySelectorAll('.hbg')],hd=[...document.querySelectorAll('.hdots button')];
+function hs(n){hb[hi].classList.remove('on');hd[hi].classList.remove('on');hi=(n+hb.length)%hb.length;hb[hi].classList.add('on');hd[hi].classList.add('on');}
+let ht=setInterval(()=>hs(hi+1),5000);
+const hgo=n=>{clearInterval(ht);hs(n);ht=setInterval(()=>hs(hi+1),5000);};
+document.querySelector('.harr.l').onclick=()=>hgo(hi-1);document.querySelector('.harr.r').onclick=()=>hgo(hi+1);hd.forEach((d,i)=>d.onclick=()=>hgo(i));
+// diaporamas des cartes
+setInterval(()=>document.querySelectorAll('.cimg').forEach(c=>{const im=c.querySelectorAll('img');if(im.length<2)return;const d=c.querySelectorAll('.dots i');let k=[...im].findIndex(x=>x.classList.contains('on'));im[k].classList.remove('on');d[k]&&d[k].classList.remove('on');k=(k+1)%im.length;im[k].classList.add('on');d[k]&&d[k].classList.add('on');}),3500);
+// onglets services
+function openTab(id){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===id));document.querySelectorAll('#'+id+' .rv').forEach(e=>e.classList.add('in'));}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>openTab(b.dataset.tab));
+document.querySelector('[data-open]').onclick=e=>{e.preventDefault();openTab('crea');document.getElementById('services').scrollIntoView();};
+// menu mobile
+const mn=document.getElementById('menu');document.getElementById('burger').onclick=()=>mn.classList.toggle('open');
+mn.querySelectorAll('a').forEach(a=>a.onclick=()=>mn.classList.remove('open'));
+// lien actif + apparition
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const secs=[...document.querySelectorAll('header[id],section[id]')];
+addEventListener('scroll',()=>{let cur='accueil';for(const s of secs){if(s.getBoundingClientRect().top<120)cur=s.id;}mn.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));},{passive:true});
+// galerie agrandie
+const lb=document.getElementById('lb');document.getElementById('gal').onclick=e=>{const b=e.target.closest('button');if(!b)return;lb.querySelector('img').src=b.dataset.src;lb.classList.add('on');};
+lb.onclick=()=>lb.classList.remove('on');addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on');});
+// formulaire : WhatsApp ou e-mail
+let via='wa';document.querySelectorAll('[data-via]').forEach(b=>b.onclick=()=>via=b.dataset.via);
+document.getElementById('cform').onsubmit=e=>{e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();const nom=v('f-nom'),msg=v('f-msg');
+ const err=document.getElementById('ferr');if(!nom||!msg){err.style.display='block';return;}err.style.display='none';
+ const txt=`Bonjour IT Services & Creative,\n\n${msg}\n\nNom : ${nom}${v('f-tel')?'\nTéléphone : '+v('f-tel'):''}\nObjet : ${v('f-objet')}`;
+ if(via==='wa')window.open(wa(txt),'_blank','noopener');
+ else location.href='mailto:team.itsc.228@gmail.com?subject='+encodeURIComponent(v('f-objet')+' — '+nom)+'&body='+encodeURIComponent(txt);
+};
 document.getElementById('yr').textContent=new Date().getFullYear();
-// ==== THEME TOGGLE ====
-(function(){
-  const btn=document.querySelector('.toggle-theme');
-  const setTheme=(theme)=>{document.documentElement.setAttribute('data-theme',theme);localStorage.setItem('theme',theme);btn.textContent=theme==='dark'?'☀️':'🌙';};
-  const saved=localStorage.getItem('theme')||'light';
-  setTheme(saved);
-  btn.addEventListener('click',()=>{setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');});
-})();
-
-// ==== NAVBAR SCROLL & BURGER ====
-window.addEventListener('scroll',()=>{
-  document.querySelector('nav').classList.toggle('scrolled',window.scrollY>80);
-},{passive:true});
-const burger=document.querySelector('.burger');
-burger?.addEventListener('click',()=>{
-  burger.classList.toggle('open');
-  document.querySelector('nav').classList.toggle('mobile-open');
-});
-document.querySelectorAll('.nav-links a').forEach(a=>{
-  a.addEventListener('click',()=>{burger?.classList.remove('open');document.querySelector('nav').classList.remove('mobile-open');});
-});
-const obsNav=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    const link=document.querySelector('.nav-links a[href="#'+e.target.id+'"]');
-    if(link)link.classList.toggle('active',e.isIntersecting);
-  });
-},{threshold:0.4});
-document.querySelectorAll('section[id]').forEach(s=>obsNav.observe(s));
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  a.addEventListener('click',e=>{
-    e.preventDefault();
-    document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});
-  });
-});
-
-// ==== HERO CAROUSEL ====
-(function(){
-  const bgs=document.querySelectorAll('.hero-bg');
-  const dotsEl=document.querySelector('.hero-dots');
-  if(!bgs.length) return;
-  let cur=0, timer;
-  bgs.forEach((_,i)=>{
-    const d=document.createElement('span');
-    d.style.cssText='display:block;width:8px;height:8px;border-radius:50%;cursor:pointer;transition:all .3s;background:'+ (i===0?'white':'rgba(255,255,255,.4)') ;
-    d.addEventListener('click',()=>go(i));
-    dotsEl.appendChild(d);
-  });
-  function go(n){
-    bgs[cur].classList.remove('active'); bgs[cur].style.opacity='0';
-    const dots=dotsEl.querySelectorAll('span');
-    if(dots[cur])dots[cur].style.background='rgba(255,255,255,.4)';
-    cur=(n+bgs.length)%bgs.length;
-    bgs[cur].classList.add('active'); bgs[cur].style.opacity='1';
-    if(dots[cur])dots[cur].style.background='white';
-  }
-  function next(){go(cur+1);}
-  function start(){timer=setInterval(next,4000);}
-  document.querySelector('.hero-prev')?.addEventListener('click',()=>{clearInterval(timer);go(cur-1);start();});
-  document.querySelector('.hero-next')?.addEventListener('click',()=>{clearInterval(timer);go(cur+1);start();});
-  const hero=document.getElementById('hero');
-  hero?.addEventListener('mouseenter',()=>clearInterval(timer));
-  hero?.addEventListener('mouseleave',start);
-  start();
-})();
-
-// ==== ACCORDION SERVICES ====
-function toggleAcc(btn){
-  const item=btn.closest('.acc-item');
-  const open=item.classList.contains('open');
-  document.querySelectorAll('.acc-item.open').forEach(el=>el.classList.remove('open'));
-  if(!open)item.classList.add('open');
-}
-document.querySelectorAll('.acc-item').forEach((el,i)=>{if(i===0)el.classList.add('open');});
-function initSvcCarousels(){
-  document.querySelectorAll('.svc-card').forEach(card=>{
-    const imgs=card.querySelectorAll('.svc-img');
-    if(imgs.length<2)return;
-    let i=0;
-    setInterval(()=>{
-      imgs[i].classList.remove('svc-active');
-      i=(i+1)%imgs.length;
-      imgs[i].classList.add('svc-active');
-    },3000);
-  });
-}
-initSvcCarousels();
-
-// ==== FAQ TOGGLE ====
-function toggleFaq(el){
-  const item=el.parentElement;
-  const open=item.classList.contains('open');
-  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
-  if(!open)item.classList.add('open');
-}
-
-// ==== LIGHTBOX ====
-document.querySelectorAll('.gal-item').forEach(item=>{
-  item.addEventListener('click',()=>{
-    document.getElementById('lb-img').src=item.dataset.src||item.querySelector('img').src;
-    document.getElementById('lightbox').style.display='flex';
-  });
-});
-document.getElementById('lightbox').addEventListener('click',e=>{
-  if(e.target===e.currentTarget) e.currentTarget.style.display='none';
-});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lightbox').style.display='none';});
-
-// ==== CONTACT FORM ====
-(function(){
-  const form=document.getElementById('contactForm');
-  const success=document.getElementById('contactSuccess');
-  const errBox=document.getElementById('form-error');
-  const btn=document.getElementById('contactSubmit');
-  const btnText=document.getElementById('btn-text');
-  const spinner=document.getElementById('btn-spinner');
-  const rateMsg=document.getElementById('rate-msg');
-  const cdEl=document.getElementById('countdown');
-  if(!form) return;
-
-  // Character count
-  const msg=document.getElementById('f-message');
-  const cc=document.getElementById('char-count');
-  msg?.addEventListener('input',()=>{
-    const len=msg.value.length;
-    cc.textContent=`${len}/1000`;
-    cc.style.color= len>900 ? '#ef4444' : '#9ca3af';
-  });
-
-  const rules={
-    'f-nom': v=>v.trim().length>=2,
-    'f-prenom': v=>v.trim().length>=2,
-    'f-email': v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
-    'f-message': v=>v.trim().length>=10
-  };
-  function validate(id){
-    const el=document.getElementById(id);
-    const ok=rules[id]?rules[id](el.value):true;
-    el.classList.toggle('invalid',!ok);
-    const err=document.getElementById('err-'+id.replace('f-',''));
-    if(err)err.style.display=ok?'none':'block';
-    return ok;
-  }
-  ['f-nom','f-prenom','f-email','f-message'].forEach(id=>{
-    const el=document.getElementById(id);
-    if(!el) return;
-    el.addEventListener('blur',()=>validate(id));
-    el.addEventListener('input',()=>{if(el.classList.contains('invalid'))validate(id);});
-  });
-
-  function setLoading(on){
-    btn.disabled=on;
-    btnText.style.display=on?'none':'flex';
-    spinner.style.display=on?'block':'none';
-  }
-  function showError(msg){
-    errBox.style.display='block';
-    document.getElementById('form-error-msg').textContent=msg;
-    setTimeout(()=>{errBox.style.display='none';},6000);
-  }
-  function cooldown(sec){
-    btn.disabled=true;
-    rateMsg.style.display='block';
-    let remaining=sec;
-    cdEl.textContent=remaining;
-    const interval=setInterval(()=>{
-      remaining--;
-      cdEl.textContent=remaining;
-      if(remaining<=0){
-        clearInterval(interval);
-        btn.disabled=false;
-        rateMsg.style.display='none';
-        setLoading(false);
-      }
-    },1000);
-  }
-
-  form.addEventListener('submit',async e=>{
-    e.preventDefault();
-    errBox.style.display='none';
-    const honeypot=form.querySelector('[name="website"]');
-    if(honeypot && honeypot.value) return;
-    const allValid=['f-nom','f-prenom','f-email','f-message'].every(id=>validate(id));
-    if(!allValid){form.querySelector('.invalid')?.focus();return;}
-    const last=sessionStorage.getItem('lastSent');
-    if(last && Date.now()-parseInt(last)<30000){
-      cooldown(Math.ceil((30000-(Date.now()-parseInt(last)))/1000));
-      return;
-    }
-    setLoading(true);
-    try{
-      const payload=Object.fromEntries(new FormData(form));
-      let ok=false;
-      if(location.port==='5000' || location.hostname==='localhost'){
-        const r=await fetch('/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-        const d=await r.json();
-        if(!d.success) throw new Error(d.message||'Erreur serveur');
-        ok=true;
-      }else{
-        const action=form.getAttribute('action')||'';
-        if(!action||action.includes('VOTRE_ID')){
-          ok=true;
-        }else{
-          const r=await fetch(action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)});
-          if(!r.ok) throw new Error('Erreur réseau ('+r.status+')');
-          ok=true;
-        }
-      }
-      if(ok){
-        sessionStorage.setItem('lastSent',Date.now().toString());
-        form.style.display='none';
-        success.style.display='block';
-        success.scrollIntoView({behavior:'smooth',block:'center'});
-      }
-    }catch(err){
-      setLoading(false);
-      showError(err.message.includes('réseau')||err.message.includes('fetch')
-        ?'Problème de connexion. Vérifiez votre internet.'
-        :err.message||'Erreur. Contactez-nous directement par email.');
-    }
-  });
-})();
-
 </script>
-
-  <script>
-    const _SB_URL='VOTRE_URL_SUPABASE',_SB_KEY='VOTRE_CLE_SUPABASE';
-    document.addEventListener('DOMContentLoaded',()=>{
-      document.querySelectorAll('form[action*="formspree"]').forEach(form=>{
-        form.addEventListener('submit',async()=>{
-          const d=Object.fromEntries(new FormData(form));
-          if(d.website)return;
-          try{await fetch(_SB_URL+'/rest/v1/submissions',{method:'POST',
-            headers:{'apikey':_SB_KEY,'Authorization':'Bearer '+_SB_KEY,
-              'Content-Type':'application/json','Prefer':'return=minimal'},
-            body:JSON.stringify({form_type:'contact',data_json:d,
-              created_at:new Date().toISOString()})});}catch(e){}
-        });
-      });
-    });
-  </script>
 </body>
 </html>

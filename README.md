@@ -1,18 +1,10 @@
-# ITSC — Site Vitrine
+# IT Services & Creative — site www.itsc.tg
 
-## Stack technique
-- Front-end : HTML5 · CSS3 · JavaScript vanilla
-- Back-end : Python · Flask · SQLite
-- Généré par : Cerebras — ultra-rapide (gratuit)
+Site vitrine statique (HTML, CSS, JavaScript), publié par Vercel à partir de la branche `main`.
 
-## Démarrage local
-```bash
-pip install -r requirements.txt
-python app.py
-```
-Site public  → http://localhost:5000
-Espace admin → http://localhost:5000/admin
-Login        → admin / Admin@2024! (à changer !)
+- `index.html` : la page complète (style aligné sur les logiciels ITSC : ITSC Gestion, FINOVA, SECURA)
+- `fonts/` : police Nunito embarquée (licence OFL)
+- `images/` : photos des services, créations, réalisations, captures des logiciels (`images/logiciels/`)
+- Contact : le formulaire prépare le message dans WhatsApp (+228 91 49 34 93) ou par e-mail (team.itsc.228@gmail.com) ; aucune donnée n'est stockée sur le site.
 
-## Images
-Consultez **IMAGES_GUIDE.md** pour la liste complète des images à fournir.
+`index.backup.html` et `app.py` sont d'anciennes versions conservées pour référence.
