@@ -7,7 +7,7 @@
 <meta name="description" content="IT Services & Creative, agence alliant expertise en informatique et services créatifs : logiciels de gestion (ITSC Gestion, FINOVA, SECURA), sites web, applications mobiles, identité visuelle et cadeaux personnalisés. Lomé, Togo et international.">
 <meta property="og:title" content="IT Services & Creative">
 <meta property="og:description" content="Logiciels de gestion, sites web, applications et créations sur mesure — Lomé, Togo et international.">
-<meta property="og:image" content="images/logiciels/finova.jpg">
+<meta property="og:image" content="images/logiciels/itsc-gestion-tableau-de-bord.jpg">
 <meta name="theme-color" content="#0C4A74">
 <style>
 @font-face{font-family:N;src:url(fonts/nunito-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -33,6 +33,8 @@ img{max-width:100%}
 nav{background:#fff;position:sticky;top:0;z-index:50;box-shadow:0 1px 0 #e3e8ec}
 nav .wrap{display:flex;align-items:center;gap:24px;height:72px}
 .brand{display:flex;align-items:center;gap:10px}
+.logoimg{height:46px;width:auto;border-radius:8px;background:#fff;box-shadow:0 1px 4px rgba(11,58,92,.15)}
+.logoimg.big{height:64px}
 .lg{width:42px;height:42px;border-radius:10px;background:var(--bleu);color:#fff;font-weight:800;display:grid;place-items:center;position:relative;font-size:15px;flex:none}
 .lg:after{content:"";position:absolute;bottom:6px;left:9px;width:24px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--ciel) 50%,var(--orange) 50%)}
 .brand b{font-size:17px;font-weight:800;display:block;line-height:1.1}.brand small{font-size:11.5px;color:var(--gris)}
@@ -108,6 +110,11 @@ section{padding:80px 0}
 .tabs button{border:1.5px solid var(--bord);border-radius:24px;padding:9px 18px;font-weight:800;font-size:14.5px;background:#fff;color:var(--encre);cursor:pointer;font-family:inherit}
 .tabs button.on{background:var(--bleu);color:#fff;border-color:var(--bleu);box-shadow:0 6px 16px rgba(10,90,140,.3)}
 .panel{display:none}.panel.on{display:grid}
+.cards.feat{grid-template-columns:1fr 1fr}.cards.feat .cimg{height:300px}.cards.feat .card h3{font-size:24px}
+.cards.two{grid-template-columns:1fr 1fr;margin-top:22px}
+.subp{color:var(--gris);font-size:15.5px;margin:-8px 0 20px;max-width:900px}
+.autres{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:24px;background:#fff;border-radius:14px;padding:16px 20px;box-shadow:0 1px 3px rgba(11,58,92,.08)}
+.autres b{margin-right:6px}.autres span{border:1.5px solid var(--bord);border-radius:20px;padding:5px 12px;font-size:13.5px;font-weight:700}
 /* cadeaux */
 .gifts{background:radial-gradient(700px 400px at 10% 0%,rgba(245,160,26,.16),transparent 60%),linear-gradient(180deg,#fff8ec,#fff)}
 .ghead{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
@@ -182,6 +189,7 @@ footer b{color:#fff}
  .hero .wrap,.ghead,.about{grid-template-columns:1fr}
 }
 @media (max-width:760px){
+ .cards.feat,.cards.two{grid-template-columns:1fr}.cards.feat .cimg{height:220px}
  nav ul{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:8px 28px 18px;box-shadow:0 12px 24px rgba(11,58,92,.12)}
  nav ul.open{display:flex}nav ul a{display:block;padding:12px 0;border-bottom:1px solid #eef2f5}
  .burger{display:grid}.navcta{display:none}
@@ -196,7 +204,7 @@ footer b{color:#fff}
 <body>
 
 <nav><div class="wrap">
- <a class="brand" href="#accueil" aria-label="IT Services & Creative — accueil"><span class="lg">IT</span><span><b>IT Services &amp; Creative</b><small>Logiciels · Web · Créations</small></span></a>
+ <a class="brand" href="#accueil" aria-label="IT Services & Creative — accueil"><img class="logoimg" src="images/logo-itsc.jpg" alt="Logo IT Services & Creative" width="70" height="46"><span><b>IT Services &amp; Creative</b><small>Logiciels · Web · Créations</small></span></a>
  <ul id="menu">
   <li><a href="#accueil" class="on">Accueil</a></li><li><a href="#apropos">À propos</a></li><li><a href="#logiciels">Logiciels</a></li>
   <li><a href="#services">Services</a></li><li><a href="#cadeaux">Cadeaux</a></li><li><a href="#realisations">Réalisations</a></li><li><a href="#contact">Contact</a></li>
@@ -217,11 +225,11 @@ footer b{color:#fff}
    <h1>Transformer les idées en <span>résultats concrets</span>.</h1>
    <p class="lead">Une agence alliant expertise en informatique et services créatifs : logiciels de gestion, sites web, applications et créations visuelles, au Togo et à l'international.</p>
    <div class="cta"><a class="btn o" href="#logiciels">Découvrir</a><a class="btn w" href="#contact">Nous contacter</a></div>
-   <div class="chips"><span class="chip" style="border-color:#7fd0f5">Logiciels PC &amp; Android</span><span class="chip" style="border-color:#ffc766">Sites web &amp; applications</span><span class="chip" style="border-color:#5fd39a">Créations sur mesure</span></div>
+   <div class="chips"><span class="chip" style="border-color:#7fd0f5">ITSC Gestion · EduNova</span><span class="chip" style="border-color:#ffc766">Sites web &amp; applications</span><span class="chip" style="border-color:#5fd39a">Créations sur mesure</span></div>
   </div>
   <div class="shots" aria-hidden="true">
-   <div class="shot s1"><div class="bar"><i></i><i></i><i></i>&nbsp;FINOVA Desktop</div><img src="images/logiciels/finova.jpg" alt=""></div>
-   <div class="shot s2"><div class="bar"><i></i><i></i><i></i>&nbsp;SECURA by ITSC</div><img src="images/logiciels/secura.jpg" alt=""></div>
+   <div class="shot s1"><div class="bar"><i></i><i></i><i></i>&nbsp;ITSC Gestion</div><img src="images/logiciels/itsc-gestion-tableau-de-bord.jpg" alt=""></div>
+   <div class="shot s2"><div class="bar"><i></i><i></i><i></i>&nbsp;EduNova</div><img src="images/logiciels/edunova-tableau-de-bord.jpg" alt=""></div>
   </div>
  </div>
  <div class="hdots"><button class="on" aria-label="Image 1"></button><button aria-label="Image 2"></button><button aria-label="Image 3"></button></div>
@@ -230,7 +238,7 @@ footer b{color:#fff}
 
 <section id="apropos" style="background:#fff"><div class="wrap about">
  <div class="apanel rv">
-  <div class="apl"><span class="lg">IT</span><div><b>IT Services &amp; Creative</b><small>Informatique <em>+</em> Créativité</small></div></div>
+  <div class="apl"><img class="logoimg big" src="images/logo-itsc.jpg" alt="IT Services & Creative" width="96" height="64"><div><b>IT Services &amp; Creative</b><small>Informatique <em>+</em> Créativité</small></div></div>
   <div class="agrid">
    <div style="--c:#7fd0f5"><i>💻</i><b>Logiciels</b><span>Gestion, finances, sécurité</span></div>
    <div style="--c:#ffc766"><i>🌐</i><b>Web &amp; mobile</b><span>Sites, e-commerce, applications</span></div>
@@ -247,9 +255,12 @@ footer b{color:#fff}
 
 <section id="logiciels"><div class="wrap">
  <div class="st rv"><small>NOS LOGICIELS</small><h2>Des solutions prêtes à l'emploi, pour votre métier</h2><p>Conçues à Lomé, utilisées partout : installées chez vous, utilisables sans connexion, avec formation et assistance à distance.</p></div>
- <div class="cards" id="apps"></div>
- <h3 class="sub">Versions métier</h3>
+ <div class="cards feat" id="feat"></div>
+ <div class="cards two" id="apps"></div>
+ <h3 class="sub">Un logiciel pour chaque métier</h3>
+ <p class="subp">ITSC Gestion est multimodule : à l'installation, vous choisissez votre domaine et seuls les modules utiles s'affichent. EduNova couvre les écoles et les centres de formation.</p>
  <div class="cards" id="metiers"></div>
+<div class="autres"><b>Également dans ITSC Gestion :</b><span>💊 Pharmacie</span><span>🍽️ Restaurant</span><span>🥖 Boulangerie</span><span>🚗 Location de véhicules</span><span>🖨️ Imprimerie</span><span>💻 Prestataires informatiques</span><span>🧾 Prestataires de services</span><span>👛 Dépenses personnelles</span></div>
 </div></section>
 
 <section id="services" style="background:#fff"><div class="wrap">
@@ -331,7 +342,7 @@ footer b{color:#fff}
  </div>
 </div></section>
 
-<footer><div class="stripe"></div><div class="wrap"><span class="lg">IT</span><div><b>IT Services &amp; Creative</b> · Lomé, Togo · www.itsc.tg · 91 49 34 93 · 96 12 35 58</div><div style="margin-left:auto">© <span id="yr">2026</span> IT Services &amp; Creative — Tous droits réservés</div></div></footer>
+<footer><div class="stripe"></div><div class="wrap"><img class="logoimg" src="images/logo-itsc.jpg" alt="IT Services & Creative" width="70" height="46"><div><b>IT Services &amp; Creative</b> · Lomé, Togo · www.itsc.tg · 91 49 34 93 · 96 12 35 58</div><div style="margin-left:auto">© <span id="yr">2026</span> IT Services &amp; Creative — Tous droits réservés</div></div></footer>
 
 <a class="wafloat" href="https://wa.me/22891493493" target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.2l-.9 1.2c-.2.2-.4.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5.3-.5v-.5L9.2 7.3c-.2-.5-.4-.4-.6-.4H8c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4l-.8-.6zM12 2a10 10 0 0 0-8.6 15l-1.4 5 5.2-1.4A10 10 0 1 0 12 2z"/></svg></a>
 
@@ -341,7 +352,6 @@ footer b{color:#fff}
 const WA='22891493493';
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 const T=(a,b,c)=>`<span class="tag" style="background:${b};color:${c}">${a}</span>`;
-const px=id=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=900&h=560&fit=crop`;
 function card(c){
  const imgs=c.imgs.map((s,i)=>`<img loading="lazy" src="${s}" alt="${c.alt||c.t.replace(/^\S+\s/,'')}" class="${i?'':'on'}">`).join('');
  const dots=c.imgs.length>1?`<span class="dots">${c.imgs.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</span>`:'';
@@ -349,18 +359,22 @@ function card(c){
  return `<article class="card rv" style="--c:${c.col||'var(--bleu)'}"><div class="cimg">${imgs}${c.price?`<span class="price">${c.price}</span>`:''}${dots}</div><div class="cbd">${c.tags?`<div class="tags">${c.tags}</div>`:''}<h3>${c.t}</h3><p class="d">${c.d}</p><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul>${c.ideal?`<p class="ideal"><em>Idéal pour : ${c.ideal}</em></p>`:''}<a class="btn ${c.b||'o'}" href="${wa(msg)}" target="_blank" rel="noopener">${c.btn||'En savoir plus'}</a></div></article>`;
 }
 const demo=n=>`Bonjour IT Services & Creative, je souhaite une démo de « ${n} ».`;
+const SC=n=>'images/logiciels/'+n+'.jpg';
+document.getElementById('feat').innerHTML=[
+ {t:'🛒 ITSC Gestion',col:'var(--orange)',imgs:['itsc-gestion-accueil-carte','itsc-gestion-vente','itsc-gestion-stock','itsc-gestion-arrivages','itsc-gestion-caisse','itsc-gestion-rapports'].map(SC),price:'Essai gratuit',tags:T('MULTIMODULE','#FDF0DA','#9a5b00')+T('RÉSEAU LOCAL','#E1ECF4','#0A5A8C')+T('HORS LIGNE','#e3f1ea','#1E7F4E'),d:'Toute la gestion de votre entreprise réunie dans une seule solution : commerce, dépôt de boissons, cabinet, immobilier, santé et bien d\'autres métiers.',l:['Caisse, tickets 80 mm, reçus A4 et A5','Stock, arrivages, inventaires et alertes','Devis, factures, clients, dépenses, rapports','Tableau de bord par rôle, consultation à distance pour le DG'],ideal:'boutiques, supermarchés, quincailleries, dépôts, cabinets, agences, cliniques',btn:'Demander une démo',wa:demo('ITSC Gestion')},
+ {t:'🎓 EduNova',col:'var(--vert)',imgs:['edunova-accueil-carte','edunova-eleves','edunova-bulletins','edunova-paiements','edunova-emploi-du-temps','edunova-notes'].map(SC),price:'Écoles & formation',tags:T('SCOLARITÉ','#e3f1ea','#1E7F4E')+T('FORMATION PRO','#DAF0FA','#0c7fb3')+T('HORS LIGNE','#FDF0DA','#9a5b00'),d:'L\'innovation dans la gestion scolaire et la formation professionnelle : gérer, organiser et piloter votre établissement.',l:['Inscriptions, dossiers et cartes d\'élève','Notes, bulletins, examens et relevés','Emploi du temps, absences et discipline','Paiements, impayés, paie, budget et comptabilité'],ideal:'écoles, collèges, lycées, groupes scolaires, centres de formation',btn:'Demander une démo',wa:demo('EduNova')},
+].map(card).join('');
 document.getElementById('apps').innerHTML=[
- {t:'🛒 ITSC Gestion',col:'var(--orange)',imgs:[px(30020992),'images/solutions/xprinter-xp-t80a.jpg',px(30688912)],price:'Essai gratuit',tags:T('COMMERCE','#FDF0DA','#9a5b00')+T('PC &amp; ANDROID','#E1ECF4','#0A5A8C'),d:'Toute la gestion de votre entreprise réunie dans une seule solution.',l:['Caisse et tickets 80 mm (Xprinter XP-T80A), A4, A5','Stock, arrivages et alertes de rupture','Fonctionne sans Internet','Consultation à distance pour le dirigeant'],ideal:'boutiques, supermarchés, quincailleries',btn:'Demander une démo',wa:demo('ITSC Gestion')},
  {t:'💰 FINOVA',imgs:['images/logiciels/finova.jpg'],price:'Nouveau',tags:T('FINANCES','#E1ECF4','#0A5A8C')+T('PERSO &amp; PRO','#DAF0FA','#0c7fb3'),d:'Votre argent, mieux organisé : espace personnel et espace professionnel séparés.',l:['Revenus, dépenses et portefeuilles','Budgets, épargne, opérations programmées','Dettes et créances','Statistiques, rapports et exports'],ideal:'particuliers, indépendants, petites entreprises',btn:'Demander une démo',wa:demo('FINOVA')},
  {t:'🔐 SECURA',col:'var(--ciel)',imgs:['images/logiciels/secura.jpg'],price:'Bientôt',tags:T('SÉCURITÉ','#DAF0FA','#0c7fb3')+T('PC &amp; ANDROID','#E1ECF4','#0A5A8C'),d:'Le coffre-fort numérique de vos mots de passe, serveurs, réseaux et documents.',l:['Chiffrement fort, 100 % hors ligne','Synchronisation PC ↔ téléphone en Wi-Fi local','Serveurs, Wi-Fi, équipements réseau','Sauvegardes chiffrées'],ideal:'informaticiens, entreprises, particuliers',btn:'Être prévenu du lancement',b:'b',wa:'Bonjour IT Services & Creative, je souhaite être prévenu du lancement de SECURA.'},
 ].map(card).join('');
-const M=[["⚖️ Cabinet d'huissier",[7875843,5668882],'Retrouvez chaque dossier en quelques secondes.',['Dossiers, actes et significations','Échéancier des audiences et délais','Clients et débiteurs','Facturation et recouvrements'],'huissiers et commissaires de justice',"Logiciel cabinet d'huissier"],
-['🏠 Agence immobilière',[33052786,31015267],'Suivez vos biens et vos loyers sans cahier.',['Biens à louer ou à vendre','Propriétaires et locataires','Loyers, impayés et quittances','Contrats et commissions'],'agences immobilières, gestionnaires de biens','Logiciel agence immobilière'],
-['🏥 Clinique',[6303645,6097758],'Un accueil fluide et une caisse maîtrisée.',['Dossiers patients','Rendez-vous et consultations','Ordonnances','Facturation, caisse et pharmacie'],'cliniques, cabinets médicaux, centres de santé','Logiciel clinique'],
-['🍾 Dépôt de boissons',[17364034,5881421],'Casiers, bouteilles vides et crédits qui tombent juste.',['Stock par casier ou bouteille','Bouteilles vides consignées','Ventes en gros et au détail','Crédits clients et fournisseurs'],'dépôts de boissons, grossistes, distributeurs','Logiciel dépôt de boissons'],
-['🎓 Établissement scolaire',[31820972,5905919],'Inscriptions simples et bulletins prêts à temps.',['Inscriptions des élèves','Scolarité et paiements','Notes et bulletins','Emplois du temps et absences'],'écoles, collèges, lycées','Logiciel établissement scolaire'],
-['📚 Centre de formation',[5940713,5905751],'Apprenants, paiements et présences sous contrôle.',['Apprenants et sessions','Paiements par tranches','Feuilles de présence','Attestations et certificats'],'centres de formation, instituts','Logiciel centre de formation']];
-document.getElementById('metiers').innerHTML=M.map(m=>card({t:m[0],imgs:m[1].map(px),d:m[2],l:m[3],ideal:m[4],price:'Sur devis',btn:'Demander une démo',wa:demo(m[5])})).join('');
+const M=[["⚖️ Cabinet d'huissier",['huissier-dossiers','huissier-agenda','huissier-fonds'],'Retrouvez chaque dossier en quelques secondes.',['Dossiers, actes et significations','Échéancier des audiences et délais','Clients et débiteurs','Facturation et recouvrements'],'huissiers et commissaires de justice',"Logiciel cabinet d'huissier"],
+['🏠 Agence immobilière',['immobilier-loyers','immobilier-biens','immobilier-baux'],'Suivez vos biens et vos loyers sans cahier.',['Biens à louer ou à vendre','Propriétaires et locataires','Loyers, impayés et quittances','Contrats et commissions'],'agences immobilières, gestionnaires de biens','Logiciel agence immobilière'],
+['🏥 Clinique',['clinique-salle-attente','clinique-patients','clinique-pharmacie'],'Un accueil fluide et une caisse maîtrisée.',['Dossiers patients','Rendez-vous et consultations','Ordonnances','Facturation, caisse et pharmacie'],'cliniques, cabinets médicaux, centres de santé','Logiciel clinique'],
+['🍾 Dépôt de boissons',['depot-tableau','depot-bouteilles-vides','depot-clients'],'Casiers, bouteilles vides et crédits qui tombent juste.',['Stock par casier ou bouteille','Bouteilles vides consignées','Ventes en gros et au détail','Crédits clients et fournisseurs'],'dépôts de boissons, grossistes, distributeurs','Logiciel dépôt de boissons'],
+['🎓 Établissement scolaire',['edunova-bulletins','edunova-notes','edunova-emploi-du-temps'],'Inscriptions simples et bulletins prêts à temps.',['Inscriptions des élèves','Scolarité et paiements','Notes et bulletins','Emplois du temps et absences'],'écoles, collèges, lycées','EduNova pour établissement scolaire'],
+['📚 Centre de formation',['edunova-paiements','edunova-absences','edunova-statistiques'],'Apprenants, paiements et présences sous contrôle.',['Apprenants et sessions','Paiements par tranches','Feuilles de présence','Attestations et certificats'],'centres de formation, instituts','EduNova pour centre de formation']];
+document.getElementById('metiers').innerHTML=M.map((m,i)=>card({t:m[0],imgs:m[1].map(SC),tags:i<4?T('MODULE ITSC GESTION','#FDF0DA','#9a5b00'):T('EDUNOVA','#e3f1ea','#1E7F4E'),col:i<4?'var(--orange)':'var(--vert)',d:m[2],l:m[3],ideal:m[4],price:'Sur devis',btn:'Demander une démo',wa:demo(m[5])})).join('');
 const W=[['🌐 Site Vitrine',['services-informatiqu-1.jpg','services-informatiqu-2.jpg'],'À partir de 115 000 FCFA','Présentez votre entreprise sur Internet avec élégance.',['Présentation de votre activité','Galerie photos et formulaire de contact','Intégration WhatsApp','Version mobile'],'commerçants, artisans, PME'],
 ['📅 Site de Réservation',['re.jpg','reservation.jpg'],'À partir de 250 000 FCFA','Vos clients prennent rendez-vous en ligne, 24 h/24.',['Calendrier de réservation','Gestion des disponibilités','Notifications automatiques','Tableau de bord'],'hôtels, cabinets médicaux, salons de beauté'],
 ['🛒 Site E-commerce',['ecomerce11.jpg','ecomerce.jpg'],'À partir de 350 000 FCFA','Vendez vos produits en ligne avec une boutique professionnelle.',['Catalogue produits','Panier et paiement sécurisé','Gestion des commandes','Tableau de bord vendeur'],'boutiques, artisans, grossistes'],
