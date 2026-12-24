@@ -313,6 +313,11 @@ nav{transition:box-shadow .3s}nav.sc{box-shadow:0 8px 24px rgba(11,58,92,.14)}
 .trust b{font-size:26px}.trust span{font-weight:800;font-size:16px}
 @media (max-width:980px){.scene .wrap,.scene.rev .wrap{grid-template-columns:1fr}.scene.rev .sc-t,.scene.rev .sc-d{order:0}.scene h2{font-size:40px}.dev,.rev .dev{transform:none}.fl.f1{left:6px}.fl.f2{right:6px}.trust .wrap{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.sc-f button.on:after{animation:none;width:100%}}
+.hero h1,header h1{font-size:68px;line-height:1.02;text-transform:uppercase;letter-spacing:1px}
+header h1 span{display:block;color:var(--orange)}
+.slogan{display:inline-block;font-size:21px;font-weight:800;color:#fff;padding:8px 18px;margin:8px 0 16px;border-left:5px solid var(--orange);background:rgba(255,255,255,.12);border-radius:0 10px 10px 0}
+.slogan em{font-style:normal;padding:0 6px;border-radius:6px;color:var(--nuit)}.slogan .mi{background:#7fd0f5}.slogan .mc{background:var(--orange)}
+@media(max-width:760px){.hero h1{font-size:38px;letter-spacing:.5px}.slogan{font-size:17px}}
 </style>
 <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("mo")</script>
 </head>
@@ -337,8 +342,9 @@ nav{transition:box-shadow .3s}nav.sc{box-shadow:0 8px 24px rgba(11,58,92,.14)}
  <div class="wrap">
   <div>
    <span class="kicker">● IT Services &amp; Creative — Lomé · clients dans le monde entier</span>
-   <h1>Quand l'informatique rencontre <span>la créativité</span></h1>
-   <p class="lead">Une agence alliant expertise en informatique et services créatifs : logiciels de gestion, sites web, applications et créations visuelles, au Togo et à l'international.</p>
+   <h1>IT Services <span>&amp; Creative</span></h1>
+   <p class="slogan">Quand l'<em class="mi">informatique</em> rencontre la <em class="mc">créativité</em>.</p>
+   <p class="lead">Une agence alliant expertise en informatique et services créatifs.</p>
    <div class="cta"><a class="btn o" href="#logiciels">Découvrir</a><a class="btn w" href="#contact">Nous contacter</a></div>
    <div class="chips"><span class="chip" style="border-color:#7fd0f5">ITSC Gestion · EduNova</span><span class="chip" style="border-color:#ffc766">Sites web &amp; applications</span><span class="chip" style="border-color:#5fd39a">Créations sur mesure</span></div>
   </div>
@@ -433,7 +439,7 @@ nav{transition:box-shadow .3s}nav.sc{box-shadow:0 8px 24px rgba(11,58,92,.14)}
  </div>
 </div></section>
 
-<section class="para"><div class="wrap"><h2>Créativité sans limites</h2><p>Quand l'informatique rencontre la créativité</p></div></section>
+<section class="para"><div class="wrap"><h2>Créativité sans limites</h2><p>Quand l'informatique rencontre la créativité.</p></div></section>
 
 <section id="realisations"><div class="wrap">
  <div class="st rv"><small>NOS RÉALISATIONS</small><h2>Quelques projets livrés</h2></div>
